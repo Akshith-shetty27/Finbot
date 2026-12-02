@@ -109,15 +109,19 @@ def is_refusal(text: str) -> bool:
     return text.strip().strip('"').startswith(REFUSAL.rstrip("."))
 
 
-def make_chat_model(model: str):
+def make_chat_model(model: str, reasoning_effort: str | None = "low"):
     """A Groq-hosted chat model through LangChain (needs GROQ_API_KEY).
 
     temperature=0 keeps answers (and eval labels) as repeatable as possible.
     max_retries lets the Groq client back off and retry on rate limits (429).
+    reasoning_effort applies to reasoning models such as gpt-oss: "low" keeps
+    the hidden thinking short, which cuts latency and tokens (Groq's free tier
+    allows 8K tokens per minute).
     """
     from langchain_groq import ChatGroq
 
-    return ChatGroq(model=model, temperature=0, max_retries=8)
+    extra = {"reasoning_effort": reasoning_effort} if reasoning_effort and "gpt-oss" in model else {}
+    return ChatGroq(model=model, temperature=0, max_retries=8, **extra)
 
 
 class RagAnswerer:

@@ -26,4 +26,4 @@ def build_retriever(settings: Settings, reranker_model: str | None = None) -> Fi
 
 
 def build_answerer(settings: Settings) -> RagAnswerer:
-    return RagAnswerer(build_retriever(settings), make_chat_model(settings.chat_model))
+    return RagAnswerer(build_retriever(settings), make_chat_model(settings.chat_model, settings.reasoning_effort))

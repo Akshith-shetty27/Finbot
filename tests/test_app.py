@@ -23,7 +23,7 @@ def test_app_shows_cited_answer_and_passages(monkeypatch, store, embedder):
     monkeypatch.setattr(
         finbot.chain,
         "make_chat_model",
-        lambda model: RunnableLambda(lambda _: AIMessage(content="January traffic fell 40% [1].")),
+        lambda model, effort=None: RunnableLambda(lambda _: AIMessage(content="January traffic fell 40% [1].")),
     )
     st.cache_resource.clear()
 

@@ -33,7 +33,7 @@ def get_retriever() -> FinBotRetriever:
 
 @st.cache_resource
 def get_answerer() -> RagAnswerer:
-    return RagAnswerer(get_retriever(), make_chat_model(settings.chat_model))
+    return RagAnswerer(get_retriever(), make_chat_model(settings.chat_model, settings.reasoning_effort))
 
 
 def link_citations(answer: Answer) -> str:

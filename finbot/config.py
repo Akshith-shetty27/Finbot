@@ -35,6 +35,7 @@ class Settings:
     query_prefix: str  # instruction BGE models expect in front of search queries
     chat_model: str  # Groq-hosted LLM that writes the answers
     judge_model: str  # Groq-hosted LLM used only by the eval-labelling script
+    reasoning_effort: str  # gpt-oss models think before answering; "low" = faster, fewer tokens
 
     # --- Paths ---
     raw_csv: Path
@@ -63,8 +64,9 @@ def get_settings() -> Settings:
     return Settings(
         embedding_model=_env("FINBOT_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"),
         query_prefix=_env("FINBOT_QUERY_PREFIX", "Represent this sentence for searching relevant passages: "),
-        chat_model=_env("FINBOT_CHAT_MODEL", "llama-3.3-70b-versatile"),
-        judge_model=_env("FINBOT_JUDGE_MODEL", "llama-3.3-70b-versatile"),
+        chat_model=_env("FINBOT_CHAT_MODEL", "openai/gpt-oss-120b"),
+        judge_model=_env("FINBOT_JUDGE_MODEL", "openai/gpt-oss-120b"),
+        reasoning_effort=_env("FINBOT_REASONING_EFFORT", "low"),
         raw_csv=Path(_env("FINBOT_RAW_CSV", str(root / "data/raw/fnspid_nasdaq_slice.csv"))),
         index_dir=Path(_env("FINBOT_INDEX_DIR", str(root / "index"))),
         eval_dir=Path(_env("FINBOT_EVAL_DIR", str(root / "eval"))),

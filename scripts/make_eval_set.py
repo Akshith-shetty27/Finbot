@@ -103,19 +103,34 @@ class BatchLabels(BaseModel):
 
 
 class RateLimiter:
-    """Spaces request starts at least 60/rpm seconds apart, across threads."""
+    """Keeps us under requests-per-minute AND tokens-per-minute limits.
 
-    def __init__(self, rpm: float):
-        self.interval = 60.0 / rpm
-        self._next = 0.0
+    Groq's free tier allows 8K tokens/minute, so a request-only limiter would
+    still hit 429 errors. Before each call we estimate its tokens and wait
+    until the last 60 seconds of traffic plus this call fit in the budget.
+    """
+
+    def __init__(self, rpm: float, tpm: int):
+        self.rpm, self.tpm = rpm, tpm
+        self._log: list[tuple[float, int]] = []  # (start time, estimated tokens)
         self._lock = threading.Lock()
 
-    def wait(self) -> None:
-        with self._lock:
-            now = time.monotonic()
-            start = max(now, self._next)
-            self._next = start + self.interval
-        time.sleep(max(0.0, start - now))
+    def wait(self, tokens: int) -> None:
+        while True:
+            with self._lock:
+                now = time.monotonic()
+                self._log = [(t, n) for t, n in self._log if now - t < 60]
+                used = sum(n for _, n in self._log)
+                if len(self._log) < self.rpm and (used + tokens <= self.tpm or not self._log):
+                    self._log.append((now, tokens))
+                    return
+                sleep_for = 60 - (now - self._log[0][0]) + 0.1
+            time.sleep(max(0.2, sleep_for))
+
+
+def estimate_tokens(prompt: str, output: int) -> int:
+    # ~3.5 characters per token for English, plus the expected output and hidden reasoning.
+    return int(len(prompt) / 3.5) + output
 
 
 def tokenize(text: str) -> list[str]:
@@ -159,9 +174,10 @@ def append_jsonl(path: Path, rows: list[dict], lock: threading.Lock) -> None:
 def main() -> None:
     settings = get_settings()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--n-queries", type=int, default=60)
+    parser.add_argument("--n-queries", type=int, default=40)
     parser.add_argument("--batch", type=int, default=8, help="passages judged per LLM call")
     parser.add_argument("--rpm", type=float, default=25, help="max LLM requests per minute")
+    parser.add_argument("--tpm", type=int, default=7000, help="max tokens per minute (Groq free tier: 8000)")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--yes", action="store_true", help="actually call Groq")
     args = parser.parse_args()
@@ -185,10 +201,10 @@ def main() -> None:
 
     from finbot.chain import make_chat_model
 
-    llm = make_chat_model(settings.judge_model)
+    llm = make_chat_model(settings.judge_model, settings.reasoning_effort)
     question_llm = llm.with_structured_output(GeneratedQuestion)
     judge_llm = llm.with_structured_output(BatchLabels)
-    limiter = RateLimiter(args.rpm)
+    limiter = RateLimiter(args.rpm, args.tpm)
 
     retriever = build_retriever(settings, reranker_model="none")
     store = retriever.store
@@ -202,11 +218,10 @@ def main() -> None:
         if qid in done_q:
             continue
         head = article[0]
-        limiter.wait()
         text = "\n".join(p.text for p in article[:2])[:2400]
-        question = question_llm.invoke(
-            QUESTION_PROMPT.format(title=head.title, source=head.source, date=head.date, text=text)
-        ).question.strip()
+        prompt = QUESTION_PROMPT.format(title=head.title, source=head.source, date=head.date, text=text)
+        limiter.wait(estimate_tokens(prompt, 400))
+        question = question_llm.invoke(prompt).question.strip()
         start = end = None
         if i % 2 == 0:  # every other query is date-filtered
             d = date.fromisoformat(head.date)
@@ -250,9 +265,10 @@ def main() -> None:
             f"[{n}] {store.get(pid).title} — {store.get(pid).source}, {store.get(pid).date}\n{store.get(pid).text}"
             for n, pid in enumerate(pids, start=1)
         )
-        limiter.wait()
+        prompt = JUDGE_PROMPT.format(question=q.question, passages=block)
+        limiter.wait(estimate_tokens(prompt, 300 + 60 * len(pids)))
         try:
-            out = judge_llm.invoke(JUDGE_PROMPT.format(question=q.question, passages=block))
+            out = judge_llm.invoke(prompt)
         except Exception as exc:  # rate limit after retries, malformed tool call, ...
             print(f"  ! {q.qid}: {type(exc).__name__}: {str(exc)[:160]} (will retry on next run)", flush=True)
             return 0
