@@ -13,7 +13,7 @@ from finbot.retriever import FinBotRetriever
 
 
 class FakeLLM:
-    """Stands in for ChatOpenAI: records each prompt and returns a fixed reply."""
+    """Stands in for ChatGroq: records each prompt and returns a fixed reply."""
 
     def __init__(self, reply: str):
         self.reply = reply

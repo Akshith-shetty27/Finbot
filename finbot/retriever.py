@@ -5,8 +5,8 @@ Two caches, both in memory:
 * Result cache, keyed on (normalised query, date range, k, rerank on/off).
   A repeated question skips everything: no API call, no search, no rerank.
 * Query-embedding cache, keyed on the normalised query only. The same
-  question asked with a different date range still skips the OpenAI
-  embedding call, which is by far the slowest step (a network round trip).
+  question asked with a different date range still skips the embedding
+  model, the slowest local step before reranking.
 
 Every result carries per-stage timings so the UI and the benchmark can show
 where the time goes.

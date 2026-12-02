@@ -65,3 +65,29 @@ def test_lru_cache_evicts_least_recently_used():
     c.put("c", 3)  # evicts "b"
     assert c.get("b") == (False, None)
     assert c.stats() == {"size": 2, "hits": 1, "misses": 1, "hit_rate": 0.5}
+
+
+def test_local_embeddings_prefix_queries_only(monkeypatch, tmp_path):
+    """BGE needs an instruction in front of queries but not passages."""
+    import numpy as np
+
+    import finbot.embeddings as emb
+
+    seen: list[str] = []
+
+    class FakeTextEmbedding:
+        def __init__(self, model_name, cache_dir):
+            pass
+
+        def embed(self, texts, batch_size=64):
+            for t in texts:
+                seen.append(t)
+                yield np.ones(3, dtype="float32")
+
+    import fastembed
+
+    monkeypatch.setattr(fastembed, "TextEmbedding", FakeTextEmbedding)
+    e = emb.LocalEmbeddings("fake", tmp_path, query_prefix="Q: ")
+    e.embed_documents(["passage text"])
+    e.embed_query("what happened?")
+    assert seen == ["passage text", "Q: what happened?"]

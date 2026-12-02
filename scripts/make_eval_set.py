@@ -1,28 +1,32 @@
 """Create the labelled test-query set used to measure retrieval precision.
 
-    python scripts/make_eval_set.py --n-queries 80           # prints the cost estimate only
-    python scripts/make_eval_set.py --n-queries 80 --yes     # runs it (calls OpenAI)
+    python scripts/make_eval_set.py --n-queries 60          # prints the plan only
+    python scripts/make_eval_set.py --n-queries 60 --yes    # runs it (calls Groq)
 
 How the labels are made (TREC-style pooling with an LLM judge):
 
 1. Seed articles: pick N indexed articles, balanced across tickers (seeded).
 2. Questions: an LLM reads each seed article and writes one question an
-   analyst might ask that the article answers. Half the queries get a date
+   analyst might ask that the article answers. Every other query gets a date
    window of +/- WINDOW_DAYS around the seed article's date; the rest search
-   all dates. This tests retrieval both with and without the date filter.
-3. Candidate pool: for every query, the union of
-     - FAISS top-20 (no rerank),
-     - top-10 after each reranker,
-     - BM25 keyword top-20 (an independent system, so the pool is not only
-       what our own retriever already likes),
-   all inside the query's date window.
-4. Judging: an LLM judge labels every (question, passage) pair relevant or
-   not, with a one-line reason, using the rubric in JUDGE_PROMPT.
+   all dates. This tests retrieval with and without the date filter.
+3. Candidate pool, all inside the query's date window: the top POOL_DEPTH
+   passages of every configuration that evaluate.py scores (FAISS alone and
+   FAISS + each reranker), plus BM25 keyword search's top POOL_DEPTH. BM25 is
+   an independent system, so the pool is not only what our own retriever
+   already likes. Because every configuration's top POOL_DEPTH is in the
+   pool, precision@k for k <= POOL_DEPTH is computed with no unlabelled
+   passages.
+4. Judging: an LLM judge labels each (question, passage) pair relevant or not
+   with a one-line reason, BATCH passages per call (fewer calls and tokens,
+   which matters on Groq's rate-limited free tier).
 
-Known limits (stated in the README): the questions and labels come from an
-LLM, not human analysts, and a passage outside the pool is never judged (we
-count it as not relevant, which can only lower precision). The reasons are
-saved next to each label so a person can audit them.
+Progress is saved after every call in eval/work/, so if a rate limit or
+network error stops the run, re-running the same command resumes it.
+
+Known limits (stated in the README): questions and labels come from an LLM,
+not human analysts. Each label keeps the judge's reason so a person can audit
+it.
 """
 
 from __future__ import annotations
@@ -32,6 +36,8 @@ import json
 import random
 import re
 import sys
+import threading
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -50,9 +56,7 @@ from finbot.rerank import make_reranker  # noqa: E402
 from finbot.schema import Passage  # noqa: E402
 
 WINDOW_DAYS = 30
-DENSE_POOL = 20
-RERANK_POOL = 10
-BM25_POOL = 20
+POOL_DEPTH = 5
 POOL_RERANKERS = ["ms-marco-MiniLM-L-12-v2", "ms-marco-TinyBERT-L-2-v2"]
 
 QUESTION_PROMPT = """You write test questions for a financial-news search engine.
@@ -74,24 +78,44 @@ JUDGE_PROMPT = """You are labelling search results for a financial-news search e
 
 Question: {question}
 
-Passage (from "{title}", {source}, {date}):
-\"\"\"{text}\"\"\"
+For EACH numbered passage below, decide whether it is RELEVANT to the question.
+RELEVANT: the passage contains specific information that directly answers the
+question or supplies a key fact needed to answer it.
+NOT RELEVANT: it only mentions the same company or industry, is about a
+different event, period or metric, or is generic boilerplate.
+Judge each passage on its own text only. Return one label per passage number.
 
-Is this passage RELEVANT to the question?
-RELEVANT means the passage contains specific information that directly answers
-the question or supplies a key fact needed to answer it.
-NOT RELEVANT: the passage only mentions the same company or industry, is about
-a different event, period or metric, or is generic boilerplate.
-Judge only the passage text above."""
+{passages}"""
 
 
 class GeneratedQuestion(BaseModel):
     question: str = Field(description="the analyst question")
 
 
-class RelevanceLabel(BaseModel):
+class PassageLabel(BaseModel):
+    number: int = Field(description="the passage number in brackets")
     reason: str = Field(description="one short sentence explaining the decision")
     relevant: bool
+
+
+class BatchLabels(BaseModel):
+    labels: list[PassageLabel]
+
+
+class RateLimiter:
+    """Spaces request starts at least 60/rpm seconds apart, across threads."""
+
+    def __init__(self, rpm: float):
+        self.interval = 60.0 / rpm
+        self._next = 0.0
+        self._lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            start = max(now, self._next)
+            self._next = start + self.interval
+        time.sleep(max(0.0, start - now))
 
 
 def tokenize(text: str) -> list[str]:
@@ -120,109 +144,164 @@ def pick_seed_articles(passages: list[Passage], n: int, seed: int) -> list[list[
     return [sorted(by_article[aid], key=lambda p: p.chunk_index) for aid in chosen]
 
 
-def estimate_cost(n_queries: int) -> str:
-    # gpt-4o-mini list price when written: $0.15 / 1M input, $0.60 / 1M output tokens.
-    pool = 45
-    gen_in, gen_out = n_queries * 900, n_queries * 40
-    judge_in, judge_out = n_queries * pool * 450, n_queries * pool * 40
-    usd = (gen_in + judge_in) / 1e6 * 0.15 + (gen_out + judge_out) / 1e6 * 0.60
-    return f"~{n_queries * (pool + 1):,} chat calls, ~{(gen_in + judge_in) / 1e6:.1f}M input tokens, about ${usd:.2f} on gpt-4o-mini"
+def read_jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
+def append_jsonl(path: Path, rows: list[dict], lock: threading.Lock) -> None:
+    with lock, open(path, "a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 
 def main() -> None:
     settings = get_settings()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--n-queries", type=int, default=80)
-    parser.add_argument("--workers", type=int, default=8, help="parallel judge calls")
-    parser.add_argument("--yes", action="store_true", help="actually call OpenAI (costs money)")
+    parser.add_argument("--n-queries", type=int, default=60)
+    parser.add_argument("--batch", type=int, default=8, help="passages judged per LLM call")
+    parser.add_argument("--rpm", type=float, default=25, help="max LLM requests per minute")
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--yes", action="store_true", help="actually call Groq")
     args = parser.parse_args()
 
-    print(f"Plan: {args.n_queries} queries; {estimate_cost(args.n_queries)}.")
+    work = settings.eval_dir / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    questions_file, labels_file = work / "questions.jsonl", work / "judgements.jsonl"
+    lock = threading.Lock()
+
+    # Upper-bound plan: pool is at most (configs + BM25) x depth passages per query.
+    max_pool = (len(POOL_RERANKERS) + 2) * POOL_DEPTH
+    calls = args.n_queries * (1 + -(-max_pool // args.batch))
+    tokens = args.n_queries * (700 + max_pool * 330 + -(-max_pool // args.batch) * 450)
+    print(
+        f"Plan: {args.n_queries} queries, judge model {settings.judge_model}; at most {calls} Groq calls "
+        f"and ~{tokens / 1000:.0f}K tokens (less if pools overlap; resumed work is not repeated)."
+    )
     if not args.yes:
-        print("Re-run with --yes to spend that.")
+        print("Re-run with --yes to run it.")
         return
 
     from finbot.chain import make_chat_model
 
+    llm = make_chat_model(settings.judge_model)
+    question_llm = llm.with_structured_output(GeneratedQuestion)
+    judge_llm = llm.with_structured_output(BatchLabels)
+    limiter = RateLimiter(args.rpm)
+
     retriever = build_retriever(settings, reranker_model="none")
     store = retriever.store
     rerankers = [make_reranker(settings, name) for name in POOL_RERANKERS]
-    llm = make_chat_model(settings.judge_model)
-    question_llm = llm.with_structured_output(GeneratedQuestion)
-    judge_llm = llm.with_structured_output(RelevanceLabel)
 
-    print("Building BM25 over all passages ...")
-    bm25 = BM25Okapi([tokenize(p.embedding_text()) for p in store.passages])
-
+    # ---- 1. questions (resumable) ----
     seeds = pick_seed_articles(store.passages, args.n_queries, settings.seed)
-    queries: list[EvalQuery] = []
+    done_q = {r["qid"]: r for r in read_jsonl(questions_file)}
     for i, article in enumerate(seeds):
+        qid = f"q{i + 1:03d}"
+        if qid in done_q:
+            continue
         head = article[0]
-        text = "\n".join(p.text for p in article[:2])[:3500]
-        q = question_llm.invoke(
+        limiter.wait()
+        text = "\n".join(p.text for p in article[:2])[:2400]
+        question = question_llm.invoke(
             QUESTION_PROMPT.format(title=head.title, source=head.source, date=head.date, text=text)
         ).question.strip()
         start = end = None
         if i % 2 == 0:  # every other query is date-filtered
             d = date.fromisoformat(head.date)
             start, end = (d - timedelta(days=WINDOW_DAYS)).isoformat(), (d + timedelta(days=WINDOW_DAYS)).isoformat()
-        queries.append(EvalQuery(f"q{i + 1:03d}", q, start, end, head.article_id, head.title))
-        print(f"  {queries[-1].qid} [{start or 'all'}..{end or 'all'}] {q}")
+        row = {"qid": qid, "question": question, "start": start, "end": end,
+               "seed_article_id": head.article_id, "seed_title": head.title}
+        append_jsonl(questions_file, [row], lock)
+        done_q[qid] = row
+        print(f"  {qid} [{start or 'all'}..{end or 'all'}] {question}", flush=True)
+    queries = [EvalQuery(**done_q[f"q{i + 1:03d}"]) for i in range(len(seeds))]
 
-    # ---- candidate pools ----
+    # ---- 2. candidate pools (local, deterministic) ----
+    print("Building BM25 and candidate pools ...", flush=True)
+    bm25 = BM25Okapi([tokenize(p.embedding_text()) for p in store.passages])
     pools: dict[str, list[str]] = {}
     for q in queries:
         s, e = q.start_date, q.end_date
-        pool: list[str] = []
-        dense = retriever.retrieve(q.question, k=max(DENSE_POOL, settings.fetch_k), start=s, end=e, rerank=False)
-        pool += [rp.passage.passage_id for rp in dense.passages[:DENSE_POOL]]
-        candidates = [rp.passage for rp in dense.passages[: settings.fetch_k]]
+        dense = retriever.retrieve(q.question, k=settings.fetch_k, start=s, end=e, rerank=False).passages
+        pool = [rp.passage.passage_id for rp in dense[:POOL_DEPTH]]
+        candidates = [rp.passage for rp in dense]
         for rr in rerankers:
             scores = rr.score(q.question, candidates)
-            order = np.argsort(scores)[::-1][:RERANK_POOL]
-            pool += [candidates[j].passage_id for j in order]
+            pool += [candidates[j].passage_id for j in np.argsort(scores)[::-1][:POOL_DEPTH]]
         lo, hi = store.id_range(s, e)
         bm = bm25.get_scores(tokenize(q.question))[lo:hi]
-        pool += [store.passages[lo + j].passage_id for j in np.argsort(bm)[::-1][:BM25_POOL]]
+        pool += [store.passages[lo + j].passage_id for j in np.argsort(bm)[::-1][:POOL_DEPTH]]
         pools[q.qid] = list(dict.fromkeys(pool))  # de-duplicate, keep order
 
-    # ---- judging ----
-    jobs = [(q, pid) for q in queries for pid in pools[q.qid]]
-    print(f"Judging {len(jobs):,} (query, passage) pairs ...")
+    # ---- 3. judging (resumable, batched, rate-limited) ----
+    done_pairs = {(r["qid"], r["passage_id"]) for r in read_jsonl(labels_file)}
+    jobs = []
+    for q in queries:
+        todo = [pid for pid in pools[q.qid] if (q.qid, pid) not in done_pairs]
+        jobs += [(q, todo[i : i + args.batch]) for i in range(0, len(todo), args.batch)]
+    total_pairs = sum(len(p) for p in pools.values())
+    print(f"Judging: {total_pairs} pairs in pools, {len(done_pairs)} already labelled, {len(jobs)} calls to make", flush=True)
 
-    def judge(job: tuple[EvalQuery, str]) -> tuple[str, Judgement]:
-        q, pid = job
-        p = store.get(pid)
-        label = judge_llm.invoke(
-            JUDGE_PROMPT.format(question=q.question, title=p.title, source=p.source, date=p.date, text=p.text)
+    def judge(job: tuple[EvalQuery, list[str]]) -> int:
+        q, pids = job
+        block = "\n\n".join(
+            f"[{n}] {store.get(pid).title} — {store.get(pid).source}, {store.get(pid).date}\n{store.get(pid).text}"
+            for n, pid in enumerate(pids, start=1)
         )
-        return q.qid, Judgement(pid, bool(label.relevant), label.reason)
+        limiter.wait()
+        try:
+            out = judge_llm.invoke(JUDGE_PROMPT.format(question=q.question, passages=block))
+        except Exception as exc:  # rate limit after retries, malformed tool call, ...
+            print(f"  ! {q.qid}: {type(exc).__name__}: {str(exc)[:160]} (will retry on next run)", flush=True)
+            return 0
+        rows = [
+            {"qid": q.qid, "passage_id": pids[lab.number - 1], "relevant": bool(lab.relevant), "reason": lab.reason}
+            for lab in out.labels
+            if 1 <= lab.number <= len(pids)
+        ]
+        rows = list({r["passage_id"]: r for r in rows}.values())  # one label per passage
+        append_jsonl(labels_file, rows, lock)
+        return len(rows)
 
+    labelled = 0
+    with ThreadPoolExecutor(max_workers=args.workers) as ex:
+        for n, got in enumerate(ex.map(judge, jobs), start=1):
+            labelled += got
+            if n % 10 == 0:
+                print(f"  {n}/{len(jobs)} calls, {labelled} new labels", flush=True)
+
+    # ---- 4. assemble ----
     by_qid = {q.qid: q for q in queries}
-    with ThreadPoolExecutor(max_workers=args.workers) as pool_exec:
-        for n, (qid, j) in enumerate(pool_exec.map(judge, jobs), start=1):
-            by_qid[qid].judgements.append(j)
-            if n % 200 == 0:
-                print(f"  judged {n:,}/{len(jobs):,}", flush=True)
+    for r in read_jsonl(labels_file):
+        if r["qid"] in by_qid and r["passage_id"] in pools[r["qid"]]:
+            by_qid[r["qid"]].judgements.append(Judgement(r["passage_id"], r["relevant"], r["reason"]))
+    for q in queries:  # keep the last label if a pair was labelled twice
+        q.judgements = list({j.passage_id: j for j in q.judgements}.values())
+    missing = total_pairs - sum(len(q.judgements) for q in queries)
+    if missing:
+        print(f"{missing} pairs still unlabelled. Re-run the same command to finish (progress is saved).")
+        return
 
-    out = settings.eval_dir / QUERIES_FILE
-    save_queries(queries, out)
+    save_queries(queries, settings.eval_dir / QUERIES_FILE)
     manifest = {
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "n_queries": len(queries),
-        "question_and_judge_model": settings.judge_model,
+        "question_and_judge_model": f"{settings.judge_model} (Groq)",
         "embedding_model": settings.embedding_model,
         "index_passages": len(store),
         "index_built_at": store.manifest.get("built_at"),
         "window_days": WINDOW_DAYS,
-        "pool": {"dense_top": DENSE_POOL, "rerank_top": RERANK_POOL, "rerankers": POOL_RERANKERS, "bm25_top": BM25_POOL},
-        "judged_pairs": len(jobs),
+        "pool": {"depth": POOL_DEPTH, "configs": ["FAISS only"] + [f"FAISS + {r}" for r in POOL_RERANKERS], "plus": "BM25"},
+        "judge_batch": args.batch,
+        "judged_pairs": total_pairs,
         "relevant_pairs": sum(len(q.relevant) for q in queries),
         "queries_with_no_relevant": sum(1 for q in queries if not q.relevant),
     }
     (settings.eval_dir / LABELS_MANIFEST_FILE).write_text(json.dumps(manifest, indent=2))
     print(json.dumps(manifest, indent=2))
-    print(f"Wrote {out}")
+    print(f"Wrote {settings.eval_dir / QUERIES_FILE}")
 
 
 if __name__ == "__main__":

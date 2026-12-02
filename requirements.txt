@@ -1,12 +1,13 @@
 # Exact versions FinBot was built and measured with (Python 3.11). Install: pip install -r requirements.txt
 faiss-cpu==1.16.0
+fastembed==0.9.1
 flashrank==0.2.10
+groq==1.7.0
 langchain-core==1.8.5
-langchain-openai==1.8.5
+langchain-groq==1.2.1
 langchain-text-splitters==1.2.0
 numpy==2.4.6
 onnxruntime==1.32.0
-openai==3.62.2
 pydantic==2.14.4
 pytest==9.2.0
 python-dotenv==1.2.4

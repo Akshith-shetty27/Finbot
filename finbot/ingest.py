@@ -1,7 +1,7 @@
 """Build the FAISS index from the raw dataset slice.
 
-    python -m finbot.ingest --dry-run   # free: counts passages and estimates cost
-    python -m finbot.ingest             # embeds with OpenAI (costs money) and saves index/
+    python -m finbot.ingest --dry-run   # counts passages and tokens, embeds nothing
+    python -m finbot.ingest             # embeds locally (free, a few minutes on a laptop CPU) and saves index/
 
 Steps: load + clean articles -> pick a ticker-balanced subset until
 `max_passages` -> split into passages -> sort by date -> embed -> save.
@@ -24,11 +24,6 @@ from .data import load_articles, select_articles
 from .embeddings import embed_texts, make_embedder
 from .store import PassageStore, sort_passages
 
-# USD per 1M input tokens, as listed on openai.com/api/pricing when this was
-# written. Only used for the printed estimate; check the page for current prices.
-EMBEDDING_PRICE_PER_M = {"text-embedding-3-small": 0.02, "text-embedding-3-large": 0.13}
-
-
 def file_sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -41,7 +36,7 @@ def main(argv: list[str] | None = None) -> None:
     settings = get_settings()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--max-passages", type=int, default=settings.max_passages)
-    parser.add_argument("--dry-run", action="store_true", help="count passages and estimate cost; no API calls")
+    parser.add_argument("--dry-run", action="store_true", help="count passages and tokens; embed nothing")
     args = parser.parse_args(argv)
 
     print(f"Loading {settings.raw_csv} ...")
@@ -60,9 +55,7 @@ def main(argv: list[str] | None = None) -> None:
 
     encoder = tiktoken.get_encoding("cl100k_base")
     texts = [p.embedding_text() for p in passages]
-    n_tokens = sum(len(encoder.encode(t)) for t in texts)
-    price = EMBEDDING_PRICE_PER_M.get(settings.embedding_model)
-    cost = f"~${n_tokens / 1e6 * price:.3f}" if price else "unknown (model not in price table)"
+    n_tokens = sum(len(encoder.encode(t)) for t in texts)  # approximate: BGE uses its own tokenizer
 
     tickers = sorted({a.ticker for a in chosen})
     sources: dict[str, int] = {}
@@ -71,7 +64,7 @@ def main(argv: list[str] | None = None) -> None:
     print(f"  selected {len(chosen):,} articles from {len(tickers)} tickers -> {len(passages):,} passages")
     print(f"  dates {passages[0].date} .. {passages[-1].date}")
     print(f"  sources: {dict(sorted(sources.items(), key=lambda kv: -kv[1]))}")
-    print(f"  {n_tokens:,} tokens to embed with {settings.embedding_model}: estimated cost {cost}")
+    print(f"  ~{n_tokens:,} tokens to embed locally with {settings.embedding_model}")
     if args.dry_run:
         print("Dry run: nothing embedded.")
         return
@@ -95,7 +88,7 @@ def main(argv: list[str] | None = None) -> None:
         "date_max": passages[-1].date,
         "embedding_model": settings.embedding_model,
         "embedding_dim": int(vectors.shape[1]),
-        "embedded_tokens": n_tokens,
+        "approx_tokens": n_tokens,
         "embedding_seconds": round(elapsed, 1),
         "chunk_size": settings.chunk_size,
         "chunk_overlap": settings.chunk_overlap,

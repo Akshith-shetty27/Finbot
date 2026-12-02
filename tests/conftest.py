@@ -1,4 +1,4 @@
-"""Shared fixtures. Nothing here talks to OpenAI: embeddings are LangChain's
+"""Shared fixtures. Nothing here calls Groq or loads a real model: embeddings are LangChain's
 DeterministicFakeEmbedding (a hash of the text -> a fixed random vector) and
 chat models are fakes defined in the tests."""
 
@@ -14,7 +14,7 @@ from langchain_core.embeddings import DeterministicFakeEmbedding
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # Make sure no test can reach the real API by accident.
-os.environ["OPENAI_API_KEY"] = "test-key-not-real"
+os.environ["GROQ_API_KEY"] = "test-key-not-real"
 
 from finbot.embeddings import embed_texts  # noqa: E402
 from finbot.schema import Passage  # noqa: E402

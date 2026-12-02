@@ -9,14 +9,14 @@ not include LLM answer generation or browser rendering. The queries are the
 questions in eval/queries.jsonl, with their date windows.
 
 Scenarios:
-  1. no_cache     every call embeds the query with OpenAI, searches and reranks.
+  1. no_cache     every call embeds the query, searches and reranks.
   2. cache_warm   the same queries again after one warm-up pass: all cache hits.
   3. mixed        a realistic stream: N queries drawn from the set with a Zipf
                   (power-law) popularity, so popular questions repeat, starting
                   from an empty cache.
 
 Throughput = completed queries / wall-clock minutes.
-Cost: one embedding call per uncached query; a full run is well under one cent.
+Everything here runs locally (no API calls), so results depend on the CPU.
 """
 
 from __future__ import annotations
@@ -160,7 +160,7 @@ def render_markdown(r: dict) -> str:
         "",
         "Where the time goes without the cache (mean ms per query): "
         + ", ".join(f"{s} {v}" for s, v in stages.items())
-        + ". `embed` is the OpenAI API round trip; `search` is FAISS; `rerank` is the local cross-encoder.",
+        + ". `embed` is the local BGE query embedding; `search` is FAISS; `rerank` is the local cross-encoder.",
         "",
     ]
     return "\n".join(lines)

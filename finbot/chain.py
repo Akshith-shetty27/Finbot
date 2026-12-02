@@ -110,9 +110,14 @@ def is_refusal(text: str) -> bool:
 
 
 def make_chat_model(model: str):
-    from langchain_openai import ChatOpenAI
+    """A Groq-hosted chat model through LangChain (needs GROQ_API_KEY).
 
-    return ChatOpenAI(model=model, temperature=0, max_retries=4)
+    temperature=0 keeps answers (and eval labels) as repeatable as possible.
+    max_retries lets the Groq client back off and retry on rate limits (429).
+    """
+    from langchain_groq import ChatGroq
+
+    return ChatGroq(model=model, temperature=0, max_retries=8)
 
 
 class RagAnswerer:

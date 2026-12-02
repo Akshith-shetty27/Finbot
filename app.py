@@ -48,8 +48,8 @@ def link_citations(answer: Answer) -> str:
 
 
 # ---------------- guard rails for a missing key or index ----------------
-if not os.getenv("OPENAI_API_KEY"):
-    st.error("OPENAI_API_KEY is not set. Copy .env.example to .env and add your key, then restart.")
+if not os.getenv("GROQ_API_KEY"):
+    st.error("GROQ_API_KEY is not set. Copy .env.example to .env and add your key, then restart.")
     st.stop()
 try:
     retriever = get_retriever()
@@ -78,7 +78,7 @@ with st.sidebar:
     st.caption(
         f"{len(store):,} passages · {store.manifest.get('articles', '?'):,} articles · "
         f"{min_date} → {max_date}  \n"
-        f"Embeddings: {settings.embedding_model} · LLM: {settings.chat_model}  \n"
+        f"Embeddings: {settings.embedding_model} (local) · LLM: {settings.chat_model} on Groq  \n"
         f"Reranker: {retriever.reranker.name if retriever.reranker else 'off'}"
     )
     stats = retriever.result_cache.stats()

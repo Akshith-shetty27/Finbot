@@ -30,17 +30,18 @@ def _env_int(name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
-    # --- OpenAI models (used through LangChain) ---
-    embedding_model: str
-    chat_model: str
-    judge_model: str  # LLM used only by the eval-labelling script
+    # --- Models ---
+    embedding_model: str  # local FastEmbed (ONNX) model, runs on the CPU, free
+    query_prefix: str  # instruction BGE models expect in front of search queries
+    chat_model: str  # Groq-hosted LLM that writes the answers
+    judge_model: str  # Groq-hosted LLM used only by the eval-labelling script
 
     # --- Paths ---
     raw_csv: Path
     index_dir: Path
     eval_dir: Path
     reports_dir: Path
-    models_dir: Path  # where FlashRank caches its small ONNX reranker
+    models_dir: Path  # where FastEmbed and FlashRank cache their ONNX models
 
     # --- Ingestion ---
     chunk_size: int  # characters per passage
@@ -60,9 +61,10 @@ class Settings:
 def get_settings() -> Settings:
     root = Path(_env("FINBOT_ROOT", str(PROJECT_ROOT)))
     return Settings(
-        embedding_model=_env("FINBOT_EMBEDDING_MODEL", "text-embedding-3-small"),
-        chat_model=_env("FINBOT_CHAT_MODEL", "gpt-4o-mini"),
-        judge_model=_env("FINBOT_JUDGE_MODEL", "gpt-4o-mini"),
+        embedding_model=_env("FINBOT_EMBEDDING_MODEL", "BAAI/bge-small-en-v1.5"),
+        query_prefix=_env("FINBOT_QUERY_PREFIX", "Represent this sentence for searching relevant passages: "),
+        chat_model=_env("FINBOT_CHAT_MODEL", "llama-3.3-70b-versatile"),
+        judge_model=_env("FINBOT_JUDGE_MODEL", "llama-3.3-70b-versatile"),
         raw_csv=Path(_env("FINBOT_RAW_CSV", str(root / "data/raw/fnspid_nasdaq_slice.csv"))),
         index_dir=Path(_env("FINBOT_INDEX_DIR", str(root / "index"))),
         eval_dir=Path(_env("FINBOT_EVAL_DIR", str(root / "eval"))),

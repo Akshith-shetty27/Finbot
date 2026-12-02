@@ -6,8 +6,7 @@ Runs every query through each retrieval configuration (FAISS only, and FAISS
 + each reranker), honouring the query's date window, and writes
 reports/eval_report.md and reports/eval_report.json.
 
-Cost: one OpenAI embedding call per query (cached across configurations),
-i.e. well under one cent.
+Runs fully locally (embeddings and rerankers); no API calls, no cost.
 """
 
 from __future__ import annotations
@@ -40,7 +39,7 @@ def score_run(queries: list[EvalQuery], runs: dict[str, list[str]], k: int) -> d
                 "P@3": precision_at_k(got, q.relevant, 3),
                 f"P@{k}": precision_at_k(got, q.relevant, k),
                 f"Hit@{k}": hit_at_k(got, q.relevant, k),
-                "MRR@10": reciprocal_rank(got, q.relevant, 10),
+                f"MRR@{k}": reciprocal_rank(got, q.relevant, k),
                 "unjudged_in_top_k": sum(1 for pid in got[:k] if pid not in q.judged),
             }
         )
@@ -67,7 +66,7 @@ def main() -> None:
         runs = {
             q.qid: [
                 rp.passage.passage_id
-                for rp in retriever.retrieve(q.question, k=10, start=q.start_date, end=q.end_date, rerank=reranker is not None).passages
+                for rp in retriever.retrieve(q.question, k=k, start=q.start_date, end=q.end_date, rerank=reranker is not None).passages
             ]
             for q in queries
         }
@@ -100,7 +99,7 @@ def main() -> None:
 
 def render_markdown(r: dict) -> str:
     k = r["k"]
-    cols = ["P@1", "P@3", f"P@{k}", f"Hit@{k}", "MRR@10", "unjudged_in_top_k"]
+    cols = ["P@1", "P@3", f"P@{k}", f"Hit@{k}", f"MRR@{k}", "unjudged_in_top_k"]
     lines = [
         "# FinBot retrieval evaluation",
         "",
@@ -125,9 +124,9 @@ def render_markdown(r: dict) -> str:
         "",
         f"- **P@{k}** (precision at {k}): of the {k} passages shown to the LLM, the share the judge marked relevant, averaged over queries.",
         f"- **Hit@{k}**: share of queries with at least one relevant passage in the top {k}.",
-        "- **MRR@10**: 1 / rank of the first relevant passage, averaged.",
+        f"- **MRR@{k}**: 1 / rank of the first relevant passage in the top {k} (0 if none), averaged.",
         "- **unjudged_in_top_k**: retrieved passages that were never labelled (counted as not relevant, so precision can only be under-stated).",
-        "- Labels come from an LLM judge over a pooled candidate set (see `scripts/make_eval_set.py`), not from human analysts.",
+        "- Labels come from an LLM judge (on Groq) over a pooled candidate set (see `scripts/make_eval_set.py`), not from human analysts.",
         "",
     ]
     return "\n".join(lines)
