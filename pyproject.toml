@@ -1,0 +1,29 @@
+[project]
+name = "finbot"
+version = "0.1.0"
+description = "Financial-news research assistant: FAISS retrieval with date filters, reranking, caching and cited RAG answers"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-core>=1.0",
+    "langchain-openai>=1.0",
+    "langchain-text-splitters>=1.0",
+    "faiss-cpu>=1.8",
+    "flashrank>=0.2.10",
+    "numpy>=1.26",
+    "pydantic>=2",
+    "python-dotenv>=1.0",
+    "rank-bm25>=0.2.2",
+    "streamlit>=1.40",
+    "tiktoken>=0.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["finbot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
