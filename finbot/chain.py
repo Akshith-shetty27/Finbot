@@ -35,7 +35,9 @@ Rules:
 - Every sentence that states a fact must end with the number of the passage(s) it comes from, like [2] or [1][3].
 - Do not use outside knowledge, and do not guess numbers that are not in the passages.
 - Passages have dates. Say when something was reported ("In May 2023, ..."). If passages disagree, prefer the most recent one and point out the difference.
-- If the passages do not contain the information needed, reply with exactly: "{REFUSAL}" and nothing else.
+- Attribute every figure to whoever the passage says gave it (the company's own guidance, analysts' consensus, a named firm). Never turn a company forecast into an analyst estimate or the reverse; if the passages lack what the question asks for, say so.
+- If the passages answer the question only in part, give what they do say (cited) and state briefly what is not covered.
+- Only if NONE of the passages contains information relevant to the question, reply with exactly: "{REFUSAL}" and nothing else.
 - Be concise: at most 5 sentences or 5 bullet points."""
 
 HUMAN_PROMPT = """Date range searched: {date_scope}

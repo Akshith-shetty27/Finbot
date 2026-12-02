@@ -104,7 +104,7 @@ python scripts/check_groq.py
 ```bash
 python scripts/download_data.py          # 80 MB slice of FNSPID
 python -m finbot.ingest --dry-run        # counts: articles, passages, tokens
-python -m finbot.ingest                  # embeds locally (~35 min on a laptop CPU), writes index/
+python -m finbot.ingest                  # embeds locally (~15 min on a laptop CPU), writes index/
 python scripts/make_eval_set.py --yes    # Groq: 40 questions + relevance labels (resumable)
 python scripts/evaluate.py               # -> reports/eval_report.md
 python scripts/benchmark.py              # -> reports/benchmark_report.md

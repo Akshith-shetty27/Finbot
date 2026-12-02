@@ -46,6 +46,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import numpy as np  # noqa: E402
+from langchain_core.output_parsers import StrOutputParser  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 from rank_bm25 import BM25Okapi  # noqa: E402
 
@@ -68,6 +69,7 @@ Rules:
 - Do not mention "the article", "the report" or "the passage".
 - Do not copy the headline word for word; phrase it the way an analyst would ask.
 - No yes/no questions.
+- Reply with the question only, on one line.
 
 Title: {title}
 Source: {source} | Date: {date}
@@ -86,10 +88,6 @@ different event, period or metric, or is generic boilerplate.
 Judge each passage on its own text only. Return one label per passage number.
 
 {passages}"""
-
-
-class GeneratedQuestion(BaseModel):
-    question: str = Field(description="the analyst question")
 
 
 class PassageLabel(BaseModel):
@@ -131,6 +129,24 @@ class RateLimiter:
 def estimate_tokens(prompt: str, output: int) -> int:
     # ~3.5 characters per token for English, plus the expected output and hidden reasoning.
     return int(len(prompt) / 3.5) + output
+
+
+def invoke_with_retry(runnable, prompt: str, attempts: int = 3):
+    """Retry malformed generations (Groq 400 'tool_use_failed' / bad JSON).
+
+    Rate-limit retries are handled inside the Groq client (max_retries)."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return runnable.invoke(prompt)
+        except Exception:
+            if attempt == attempts:
+                raise
+            time.sleep(2 * attempt)
+
+
+def clean_question(text: str) -> str:
+    line = next((ln for ln in text.strip().splitlines() if ln.strip()), "")
+    return line.strip().strip('"').removeprefix("Question:").strip()
 
 
 def tokenize(text: str) -> list[str]:
@@ -202,8 +218,11 @@ def main() -> None:
     from finbot.chain import make_chat_model
 
     llm = make_chat_model(settings.judge_model, settings.reasoning_effort)
-    question_llm = llm.with_structured_output(GeneratedQuestion)
-    judge_llm = llm.with_structured_output(BatchLabels)
+    # Questions come back as plain text. Labels use Groq's JSON-schema mode:
+    # gpt-oss sometimes skips the tool call that the default (function
+    # calling) mode requires, which Groq rejects with "tool_use_failed".
+    question_llm = llm | StrOutputParser()
+    judge_llm = llm.with_structured_output(BatchLabels, method="json_schema")
     limiter = RateLimiter(args.rpm, args.tpm)
 
     retriever = build_retriever(settings, reranker_model="none")
@@ -221,7 +240,7 @@ def main() -> None:
         text = "\n".join(p.text for p in article[:2])[:2400]
         prompt = QUESTION_PROMPT.format(title=head.title, source=head.source, date=head.date, text=text)
         limiter.wait(estimate_tokens(prompt, 400))
-        question = question_llm.invoke(prompt).question.strip()
+        question = clean_question(invoke_with_retry(question_llm, prompt))
         start = end = None
         if i % 2 == 0:  # every other query is date-filtered
             d = date.fromisoformat(head.date)
@@ -268,7 +287,7 @@ def main() -> None:
         prompt = JUDGE_PROMPT.format(question=q.question, passages=block)
         limiter.wait(estimate_tokens(prompt, 300 + 60 * len(pids)))
         try:
-            out = judge_llm.invoke(prompt)
+            out = invoke_with_retry(judge_llm, prompt)
         except Exception as exc:  # rate limit after retries, malformed tool call, ...
             print(f"  ! {q.qid}: {type(exc).__name__}: {str(exc)[:160]} (will retry on next run)", flush=True)
             return 0

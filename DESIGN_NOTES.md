@@ -60,7 +60,7 @@ Written to be read before an interview: each entry is a likely question.
   Runtime, so there is no PyTorch.
 - **Benefits:** ingestion is free, and a query embedding takes milliseconds
   instead of a network round trip. That is the main reason latency is low.
-- **Cost:** building the index takes CPU time (about 35 minutes for 12K
+- **Cost:** building the index takes CPU time (about 15 minutes for 12K
   passages on this laptop). The retrieval quality of a small model is below
   the large API models; the eval measures how much that matters.
 - **Query instruction:** BGE was trained with
