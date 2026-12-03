@@ -1,0 +1,109 @@
+{
+  "created_at": "2026-12-03T13:14:01+00:00",
+  "k": 5,
+  "n_queries": 40,
+  "avg_relevant_per_query": 1.6,
+  "queries_with_no_relevant": 2,
+  "index_passages": 12004,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "fetch_k": 20,
+  "machine": "Darwin arm64, Python 3.11.15",
+  "results": {
+    "FAISS only": {
+      "all": {
+        "P@1": 0.825,
+        "P@3": 0.3833,
+        "P@5": 0.27,
+        "Hit@5": 0.9,
+        "MRR@5": 0.85,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.29,
+        "n": 40
+      },
+      "date_filtered": {
+        "P@1": 0.85,
+        "P@3": 0.3833,
+        "P@5": 0.25,
+        "Hit@5": 0.95,
+        "MRR@5": 0.8875,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.27,
+        "n": 20
+      },
+      "no_date_filter": {
+        "P@1": 0.8,
+        "P@3": 0.3833,
+        "P@5": 0.29,
+        "Hit@5": 0.85,
+        "MRR@5": 0.8125,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.31,
+        "n": 20
+      }
+    },
+    "FAISS + ms-marco-MiniLM-L-12-v2": {
+      "all": {
+        "P@1": 0.95,
+        "P@3": 0.4167,
+        "P@5": 0.275,
+        "Hit@5": 0.95,
+        "MRR@5": 0.95,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.29,
+        "n": 40
+      },
+      "date_filtered": {
+        "P@1": 1.0,
+        "P@3": 0.4333,
+        "P@5": 0.26,
+        "Hit@5": 1.0,
+        "MRR@5": 1.0,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.27,
+        "n": 20
+      },
+      "no_date_filter": {
+        "P@1": 0.9,
+        "P@3": 0.4,
+        "P@5": 0.29,
+        "Hit@5": 0.9,
+        "MRR@5": 0.9,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.31,
+        "n": 20
+      }
+    },
+    "FAISS + ms-marco-TinyBERT-L-2-v2": {
+      "all": {
+        "P@1": 0.825,
+        "P@3": 0.3917,
+        "P@5": 0.27,
+        "Hit@5": 0.95,
+        "MRR@5": 0.8696,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.29,
+        "n": 40
+      },
+      "date_filtered": {
+        "P@1": 0.9,
+        "P@3": 0.4167,
+        "P@5": 0.26,
+        "Hit@5": 1.0,
+        "MRR@5": 0.95,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.27,
+        "n": 20
+      },
+      "no_date_filter": {
+        "P@1": 0.75,
+        "P@3": 0.3667,
+        "P@5": 0.28,
+        "Hit@5": 0.9,
+        "MRR@5": 0.7892,
+        "unjudged_in_top_k": 0.0,
+        "max_possible_P@5": 0.31,
+        "n": 20
+      }
+    }
+  }
+}

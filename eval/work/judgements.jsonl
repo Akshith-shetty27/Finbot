@@ -1,0 +1,386 @@
+{"qid": "q001", "passage_id": "f5405bc07a58-00", "relevant": false, "reason": "Passage discusses Advance Auto Parts and its RSI, not Agilent Technologies."}
+{"qid": "q001", "passage_id": "f7330bb1ef25-01", "relevant": true, "reason": "Provides the exact RSI value (25.7) for Agilent, indicating oversold territory."}
+{"qid": "q001", "passage_id": "f2affcae5f9d-00", "relevant": false, "reason": "Discusses oversold concept and RSI generally but does not give Agilent's specific RSI reading."}
+{"qid": "q001", "passage_id": "f7330bb1ef25-02", "relevant": true, "reason": "States Agilent's current RSI reading of 25.7, directly answering the question."}
+{"qid": "q001", "passage_id": "f7330bb1ef25-00", "relevant": false, "reason": "Mentions Agilent's ranking but contains no RSI information."}
+{"qid": "q001", "passage_id": "5cbeab9c2fd9-00", "relevant": false, "reason": "Focuses on fundamental analysis; no RSI data for Agilent."}
+{"qid": "q001", "passage_id": "d877c385bb21-01", "relevant": false, "reason": "Provides valuation and Zacks rank details; no RSI reading."}
+{"qid": "q001", "passage_id": "f2affcae5f9d-01", "relevant": true, "reason": "Gives Agilent's RSI reading of 25, indicating oversold status."}
+{"qid": "q001", "passage_id": "9fe8303feb9b-00", "relevant": false, "reason": "Discusses a different company (Advance Auto Parts) and its RSI."}
+{"qid": "q002", "passage_id": "d791a61954e4-00", "relevant": false, "reason": "Discusses production cutbacks, no mention of automotive capacity expansion or Iowa plant jobs."}
+{"qid": "q002", "passage_id": "ca09fd83f7a4-00", "relevant": false, "reason": "Describes a wheel plant expansion in Hungary, unrelated to automotive capacity expansion funding or Iowa plant jobs."}
+{"qid": "q002", "passage_id": "ac910c1462b0-34", "relevant": false, "reason": "Pertains to Aaon Inc., not Alcoa Inc., and contains no relevant information."}
+{"qid": "q002", "passage_id": "024a17705e66-00", "relevant": true, "reason": "Provides total capital ($670 million) for automotive expansions and states the Iowa plant will add 150 full‑time jobs."}
+{"qid": "q002", "passage_id": "ca09fd83f7a4-01", "relevant": false, "reason": "Discusses a Hungarian wheel plant expansion with no mention of total automotive capital or Iowa jobs."}
+{"qid": "q002", "passage_id": "024a17705e66-01", "relevant": false, "reason": "Only gives industry context; no capital amount or Iowa job figures."}
+{"qid": "q002", "passage_id": "9614c84e136a-01", "relevant": false, "reason": "Describes a joint‑venture smelter project unrelated to automotive capital or Iowa jobs."}
+{"qid": "q002", "passage_id": "020b62948e52-02", "relevant": false, "reason": "Focuses on a Chinese wheel plant and forecasts, not the required capital or Iowa job data."}
+{"qid": "q002", "passage_id": "41014b507502-01", "relevant": false, "reason": "Mentions a $275 million Tennessee expansion but lacks total automotive capital figure and Iowa job info."}
+{"qid": "q002", "passage_id": "f3ba773e480c-02", "relevant": false, "reason": "Quarterly earnings notice with no relevance to automotive expansion capital or Iowa jobs."}
+{"qid": "q002", "passage_id": "020b62948e52-00", "relevant": false, "reason": "Describes a wheel plant opening in China, unrelated to the asked metrics."}
+{"qid": "q003", "passage_id": "fceaf8f1408d-01", "relevant": false, "reason": "Passage discusses gold market outlook but does not provide GLD's year‑to‑date percentage gain as of Dec 4 2023."}
+{"qid": "q004", "passage_id": "a924023fc5bc-00", "relevant": true, "reason": "Mentions JinkoSolar ADR rising 14.9% on 2018‑11‑26, directly answering the question."}
+{"qid": "q004", "passage_id": "4d9ed17b4d8f-00", "relevant": false, "reason": "Discusses other stocks on 2018‑10‑05; no JinkoSolar data."}
+{"qid": "q004", "passage_id": "cd228d6ef730-00", "relevant": false, "reason": "Covers 2019‑01‑08 and unrelated stocks; no JinkoSolar information."}
+{"qid": "q004", "passage_id": "f799b1ff555f-00", "relevant": false, "reason": "Focuses on 2018‑10‑04 with no mention of JinkoSolar."}
+{"qid": "q004", "passage_id": "55f95d925904-00", "relevant": false, "reason": "Mentions JinkoSolar as a decliner on 2018‑09‑28, not an increase on the target date."}
+{"qid": "q004", "passage_id": "c8bcd1357827-00", "relevant": false, "reason": "Describes 2018‑10‑25; JinkoSolar not mentioned."}
+{"qid": "q004", "passage_id": "7acab2d21f57-00", "relevant": false, "reason": "Covers 2019‑01‑30; no JinkoSolar reference."}
+{"qid": "q004", "passage_id": "d180ff543000-00", "relevant": false, "reason": "Details 2018‑10‑26; JinkoSolar not included."}
+{"qid": "q004", "passage_id": "09d6ca9a60d9-00", "relevant": false, "reason": "Does not mention JinkoSolar or its ADR price change on the specified date."}
+{"qid": "q004", "passage_id": "26bee90c7a02-00", "relevant": false, "reason": "Does not mention JinkoSolar or its ADR price change on the specified date."}
+{"qid": "q003", "passage_id": "fceaf8f1408d-04", "relevant": false, "reason": "Only lists ETFs without YTD gain data for GLD"}
+{"qid": "q003", "passage_id": "fceaf8f1408d-00", "relevant": true, "reason": "Provides the YTD percentage gain (more than 9.8%) for GLD as of Dec 4 2023"}
+{"qid": "q003", "passage_id": "8c4db89b4a57-03", "relevant": false, "reason": "Gives performance figures but not the specific YTD gain as of Dec 4 2023 for GLD"}
+{"qid": "q003", "passage_id": "fceaf8f1408d-03", "relevant": false, "reason": "Mentions GLD only in a list of ETFs, no YTD gain figure"}
+{"qid": "q003", "passage_id": "8c4db89b4a57-01", "relevant": false, "reason": "Discusses gold generally without any GLD YTD gain data"}
+{"qid": "q003", "passage_id": "6318cebb5d7a-00", "relevant": false, "reason": "Financial sector update unrelated to GLD performance"}
+{"qid": "q003", "passage_id": "8c4db89b4a57-04", "relevant": false, "reason": "Lists GLD in a link but provides no YTD gain figure"}
+{"qid": "q003", "passage_id": "49f64f9671d4-04", "relevant": false, "reason": "Irrelevant to gold or GLD"}
+{"qid": "q006", "passage_id": "755fbe34c286-00", "relevant": true, "reason": "Specifies American Airlines eligibility of about $6 billion in payroll grants."}
+{"qid": "q006", "passage_id": "bb07197b7922-01", "relevant": true, "reason": "Mentions American Airlines seeking around $6 billion for payroll grant eligibility."}
+{"qid": "q006", "passage_id": "fd88db91f42f-00", "relevant": false, "reason": "Discusses later relief needs but does not give the grant eligibility amount."}
+{"qid": "q006", "passage_id": "755fbe34c286-01", "relevant": false, "reason": "Talks about overall aid but does not state American Airlines' specific eligibility amount."}
+{"qid": "q006", "passage_id": "2be3f246bbaa-00", "relevant": true, "reason": "States American Airlines eligibility of about $6 billion based on wages and benefits."}
+{"qid": "q006", "passage_id": "2be3f246bbaa-01", "relevant": false, "reason": "Describes the program generally without giving American Airlines' specific grant amount."}
+{"qid": "q006", "passage_id": "16ce96324b0a-00", "relevant": false, "reason": "Mentions a later $3 billion payroll receipt, not the original grant eligibility amount."}
+{"qid": "q006", "passage_id": "b25cd47c83e7-00", "relevant": false, "reason": "Covers later payroll assistance and does not provide the original eligibility figure."}
+{"qid": "q005", "passage_id": "2aa3e0ea3692-00", "relevant": true, "reason": "Provides the cash dividend per share ($0.005) and dividend yield (.46%) for the April 13 2017 payment."}
+{"qid": "q005", "passage_id": "13060cb5eddc-00", "relevant": false, "reason": "Describes a dividend payment scheduled for March 13 2017, not April 13 2017."}
+{"qid": "q005", "passage_id": "610ae7542e92-00", "relevant": false, "reason": "Mentions a dividend payment scheduled for March 13 2017, not the requested April 13 2017 payment."}
+{"qid": "q005", "passage_id": "96bab277fa1c-00", "relevant": false, "reason": "Also refers to a March 13 2017 payment, unrelated to the April 13 2017 query."}
+{"qid": "q005", "passage_id": "96bab277fa1c-01", "relevant": false, "reason": "Contains only ETF information, no dividend amount or yield for the April 13 2017 payment."}
+{"qid": "q005", "passage_id": "2aa3e0ea3692-01", "relevant": false, "reason": "Only lists ETF holdings, no dividend details for the April 13 2017 payment."}
+{"qid": "q005", "passage_id": "a7b2b4a831b6-00", "relevant": false, "reason": "Pertains to a different company (AAP) and unrelated dividend dates."}
+{"qid": "q007", "passage_id": "4432159d9ea6-03", "relevant": false, "reason": "Does not mention Golden Heaven Group Holdings Ltd. or its pre‑market price."}
+{"qid": "q007", "passage_id": "6fc8d4e85591-03", "relevant": false, "reason": "No reference to GDHG or its pre‑market performance."}
+{"qid": "q007", "passage_id": "e837d45ac2de-04", "relevant": false, "reason": "Content unrelated to GDHG pre‑market price."}
+{"qid": "q007", "passage_id": "e4c0ed2d5026-02", "relevant": false, "reason": "No mention of Golden Heaven Group Holdings Ltd. or its price data."}
+{"qid": "q007", "passage_id": "a605d71d6180-01", "relevant": false, "reason": "Discusses coal miners; unrelated to GDHG pre‑market price."}
+{"qid": "q007", "passage_id": "4432159d9ea6-06", "relevant": false, "reason": "Repeats transportation stock article; does not contain GDHG price info."}
+{"qid": "q008", "passage_id": "166ffbb3d638-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "782a97355d5b-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "40422e6d5976-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "dc387e4193f4-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "1009581c8741-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "eaea9df8569b-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "a6eaa6d7b386-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q008", "passage_id": "337840712a89-00", "relevant": true, "reason": "Provides dividend amount and ex‑dividend and payment dates"}
+{"qid": "q007", "passage_id": "9de4bb425221-00", "relevant": true, "reason": "Contains the pre‑market price $5.26 and gain over 22% for GDHG on 2023‑09‑15"}
+{"qid": "q007", "passage_id": "4fa5493498ba-03", "relevant": false, "reason": "Mentions a different company and unrelated metric"}
+{"qid": "q007", "passage_id": "6fc8d4e85591-01", "relevant": false, "reason": "Discusses macro data, no GDHG information"}
+{"qid": "q007", "passage_id": "d75eae6e8774-00", "relevant": false, "reason": "Dividend information for other stocks, not GDHG"}
+{"qid": "q007", "passage_id": "6fc8d4e85591-02", "relevant": false, "reason": "General market commentary, no GDHG data"}
+{"qid": "q007", "passage_id": "04d5fc1534c4-08", "relevant": false, "reason": "Pre‑market movers for other companies, no GDHG"}
+{"qid": "q007", "passage_id": "a88aad1786de-00", "relevant": false, "reason": "Company news unrelated to GDHG"}
+{"qid": "q007", "passage_id": "4fa5493498ba-01", "relevant": false, "reason": "Details about AACG, not GDHG"}
+{"qid": "q009", "passage_id": "daa4b9b678e6-01", "relevant": false, "reason": "Only mentions Adecoagro in a list without providing its P/E or industry comparison."}
+{"qid": "q009", "passage_id": "4c0a344bc903-01", "relevant": false, "reason": "Discusses Aaron's Inc.; no information about Adecoagro's P/E ratio."}
+{"qid": "q009", "passage_id": "fd3e7415de16-01", "relevant": false, "reason": "General discussion of net income ratios; does not mention Adecoagro or its P/E."}
+{"qid": "q010", "passage_id": "f7ab93f3c134-00", "relevant": true, "reason": "Provides the February 1, 2017 Zacks earnings trends figure of 68% EPS beat for Q4."}
+{"qid": "q010", "passage_id": "c0b5cd193824-00", "relevant": false, "reason": "Discusses a different quarter and date (July 2016), not the February 1, 2017 Q4 data."}
+{"qid": "q010", "passage_id": "4e107e06be5a-02", "relevant": false, "reason": "Covers 2014 Q1 expectations, unrelated to the 2017 Q4 figure."}
+{"qid": "q010", "passage_id": "ca04a16b94ae-02", "relevant": false, "reason": "Describes selection criteria, no EPS beat percentage from the February 1, 2017 report."}
+{"qid": "q010", "passage_id": "4e107e06be5a-03", "relevant": false, "reason": "Provides 2013‑2014 data, not the requested 2017 Q4 percentage."}
+{"qid": "q010", "passage_id": "6dc74f3895db-00", "relevant": false, "reason": "Gives a Q4 beat percentage (69.6%) but from a different Zacks outlook, not the February 1, 2017 earnings trends."}
+{"qid": "q010", "passage_id": "485b070c6cf3-02", "relevant": false, "reason": "Reports Q1 2017 data, not the Q4 2016‑17 figure from February 1, 2017."}
+{"qid": "q010", "passage_id": "5e56cab81767-02", "relevant": false, "reason": "Focuses on 2014 Q1, unrelated to the 2017 Q4 metric."}
+{"qid": "q010", "passage_id": "c0e3fd95046c-04", "relevant": false, "reason": "Discusses 2014 Q1 S&P 500 beat ratio, not the Feb 1 2017 Q4 EPS beat percentage."}
+{"qid": "q010", "passage_id": "53826359b5d9-00", "relevant": false, "reason": "Focuses on a single stock in 2019, unrelated to the 2017 Q4 S&P 500 EPS beat statistic."}
+{"qid": "q009", "passage_id": "a894d4766142-01", "relevant": false, "reason": "Does not mention Adecoagro or its P/E ratio"}
+{"qid": "q009", "passage_id": "44febd3ad621-06", "relevant": false, "reason": "Provides P/E for other companies, not Adecoagro"}
+{"qid": "q009", "passage_id": "44febd3ad621-05", "relevant": false, "reason": "Provides P/E for other companies, not Adecoagro"}
+{"qid": "q009", "passage_id": "daa4b9b678e6-00", "relevant": true, "reason": "Contains Adecoagro's current P/E and industry average"}
+{"qid": "q009", "passage_id": "1ad44d3c7927-06", "relevant": false, "reason": "No mention of Adecoagro or its P/E ratio"}
+{"qid": "q009", "passage_id": "daa4b9b678e6-02", "relevant": false, "reason": "Only lists Adecoagro without P/E details"}
+{"qid": "q009", "passage_id": "44febd3ad621-04", "relevant": false, "reason": "Provides P/E for other companies, not Adecoagro"}
+{"qid": "q009", "passage_id": "44febd3ad621-02", "relevant": false, "reason": "Provides P/E for other companies, not Adecoagro"}
+{"qid": "q012", "passage_id": "8b102e34ee92-03", "relevant": true, "reason": "Provides the number of shares added and the portfolio impact for AAP"}
+{"qid": "q012", "passage_id": "8b102e34ee92-02", "relevant": false, "reason": "Mentions AAP only in a heading without size or weight details"}
+{"qid": "q012", "passage_id": "8b102e34ee92-00", "relevant": true, "reason": "Gives shares, portfolio weight, and percentage added for AAP"}
+{"qid": "q012", "passage_id": "e8447cf02ce4-03", "relevant": false, "reason": "Discusses fund sentiment for AAP, not Thompson Siegel's position"}
+{"qid": "q012", "passage_id": "8b102e34ee92-04", "relevant": false, "reason": "No information about AAP position is included"}
+{"qid": "q012", "passage_id": "8b102e34ee92-01", "relevant": true, "reason": "Lists shares and portfolio weight for AAP after the addition"}
+{"qid": "q011", "passage_id": "510dffa8f004-00", "relevant": true, "reason": "Provides the Q4 2016 adjusted EPS (67¢) and the Zacks consensus (98¢)."}
+{"qid": "q011", "passage_id": "510dffa8f004-01", "relevant": false, "reason": "Only gives full‑year adjusted EPS, not the Q4 2016 figure."}
+{"qid": "q011", "passage_id": "0b61646443bb-01", "relevant": true, "reason": "Repeats the Q4 2016 adjusted EPS (67¢) and the consensus estimate (98¢)."}
+{"qid": "q011", "passage_id": "510dffa8f004-03", "relevant": false, "reason": "Contains no EPS data for Q4 2016."}
+{"qid": "q011", "passage_id": "37e81d1f5e70-01", "relevant": false, "reason": "Discusses joint venture and segment revenue, no Q4 EPS information."}
+{"qid": "q011", "passage_id": "510dffa8f004-02", "relevant": false, "reason": "Mentions revenue and outlook, but no Q4 EPS figure."}
+{"qid": "q013", "passage_id": "209937d4db65-00", "relevant": false, "reason": "Discusses historical investment return, not the Zacks rating upgrade or earnings estimate changes."}
+{"qid": "q013", "passage_id": "2c2522981e1f-00", "relevant": true, "reason": "Specifies the recent upgrade to Zacks Rank #2 (Buy) and links it to an upward trend in earnings estimates."}
+{"qid": "q013", "passage_id": "ed47caebdff1-01", "relevant": false, "reason": "Mentions current Zacks Rank #2 but does not describe a recent upgrade or its relation to earnings estimate changes."}
+{"qid": "q013", "passage_id": "ce5cd2078318-02", "relevant": false, "reason": "Discusses the Zacks Rank #2 based on estimate changes but does not reference a recent upgrade event."}
+{"qid": "q013", "passage_id": "92a65fe0b9f3-01", "relevant": false, "reason": "Only notes current rank #2 and estimate movement, without indicating a recent upgrade."}
+{"qid": "q013", "passage_id": "fd76a35bb553-03", "relevant": false, "reason": "Focuses on estimate revisions and rank #2 but lacks mention of a specific recent upgrade."}
+{"qid": "q013", "passage_id": "10b09df6d1c7-01", "relevant": false, "reason": "States current rank #1 (Strong Buy) without describing a recent upgrade or its earnings estimate basis."}
+{"qid": "q013", "passage_id": "ae1ae7301297-01", "relevant": false, "reason": "Provides earnings estimate details but does not mention a Zacks rating upgrade."}
+{"qid": "q013", "passage_id": "e2c3c93866cd-00", "relevant": false, "reason": "Discusses earnings report performance, not a Zacks rating upgrade."}
+{"qid": "q014", "passage_id": "8fca65c5460d-07", "relevant": false, "reason": "Only disclaimer text, no content about driver."}
+{"qid": "q014", "passage_id": "9d0d100d1338-09", "relevant": false, "reason": "Only disclaimer text, no content about driver."}
+{"qid": "q014", "passage_id": "9d0d100d1338-10", "relevant": false, "reason": "Only disclaimer text, no content about driver."}
+{"qid": "q014", "passage_id": "9d0d100d1338-00", "relevant": true, "reason": "Specifies that currency‑exposure decisions are driven by assessment of political willingness for multilateral action in a currency war."}
+{"qid": "q014", "passage_id": "8fca65c5460d-08", "relevant": false, "reason": "Only disclaimer text, no content about driver."}
+{"qid": "q014", "passage_id": "8fca65c5460d-00", "relevant": false, "reason": "Discusses IMF and tax rates, not currency‑exposure driver."}
+{"qid": "q014", "passage_id": "8fca65c5460d-05", "relevant": false, "reason": "General market commentary, no mention of primary driver for currency exposure."}
+{"qid": "q015", "passage_id": "95c78138fdd5-01", "relevant": true, "reason": "Provides the AUM figures for SPY, IVV, and VOO as cited by Rosenbluth."}
+{"qid": "q015", "passage_id": "95c78138fdd5-05", "relevant": false, "reason": "Discusses Rosenbluth's other predictions and unrelated ETFs, no AUM data."}
+{"qid": "q015", "passage_id": "95c78138fdd5-06", "relevant": false, "reason": "Focuses on different ETF categories and predictions, no AUM information."}
+{"qid": "q015", "passage_id": "95c78138fdd5-04", "relevant": false, "reason": "Mentions Rosenbluth's comments on other issuers and JPMorgan, not the requested AUM figures."}
+{"qid": "q015", "passage_id": "95c78138fdd5-00", "relevant": false, "reason": "Describes podcast content and other topics, without AUM numbers for the three ETFs."}
+{"qid": "q015", "passage_id": "406f35577512-07", "relevant": false, "reason": "Generic disclaimer from Zacks, unrelated to the question."}
+{"qid": "q015", "passage_id": "6ec09f9c86ca-08", "relevant": false, "reason": "Another Zacks disclaimer, no relevant ETF AUM data."}
+{"qid": "q015", "passage_id": "95c78138fdd5-02", "relevant": false, "reason": "Talks about ETF inflows and gold ETFs, not the specific AUM figures."}
+{"qid": "q015", "passage_id": "ff0fcd06d4f3-04", "relevant": false, "reason": "Does not mention AUM for SPY, IVV, or VOO"}
+{"qid": "q017", "passage_id": "f4100d74fc0f-00", "relevant": true, "reason": "Provides the cash dividend per share ($0.3) and dividend yield (2.4%) for the October 30, 2014 ex‑dividend date."}
+{"qid": "q017", "passage_id": "f4100d74fc0f-01", "relevant": false, "reason": "Only discusses ETFs holding LAZ; no dividend amount or yield information."}
+{"qid": "q017", "passage_id": "337840712a89-00", "relevant": false, "reason": "Describes dividend details for a different company (Atlantic American), not Lazard Ltd."}
+{"qid": "q017", "passage_id": "df1ded6166fa-00", "relevant": false, "reason": "Describes dividend details for AAON, unrelated to Lazard Ltd."}
+{"qid": "q017", "passage_id": "5e02673107a7-01", "relevant": false, "reason": "Talks about Aaron's dividend increase; unrelated to Lazard Ltd."}
+{"qid": "q017", "passage_id": "5e02673107a7-00", "relevant": false, "reason": "Again about Aaron's dividend; does not contain Lazard Ltd. information."}
+{"qid": "q016", "passage_id": "09d6ca9a60d9-00", "relevant": false, "reason": "Mentions BEST but does not give its percentage increase on Jan 16 2019"}
+{"qid": "q016", "passage_id": "c8bcd1357827-00", "relevant": false, "reason": "Different date and no BEST information"}
+{"qid": "q016", "passage_id": "cd228d6ef730-00", "relevant": false, "reason": "Different date and no BEST information"}
+{"qid": "q016", "passage_id": "7acab2d21f57-00", "relevant": false, "reason": "Different date and no BEST information"}
+{"qid": "q016", "passage_id": "f799b1ff555f-00", "relevant": false, "reason": "Different date and no BEST information"}
+{"qid": "q016", "passage_id": "4a7c442ac6e2-00", "relevant": false, "reason": "Different date and BEST is a decliner, not the required increase"}
+{"qid": "q016", "passage_id": "26bee90c7a02-00", "relevant": false, "reason": "Different date and no BEST information"}
+{"qid": "q018", "passage_id": "5d8318113664-00", "relevant": true, "reason": "Provides United Continental's adjusted EPS for Q3 2014 and the Zacks Consensus Estimate."}
+{"qid": "q018", "passage_id": "78c0d832aab4-00", "relevant": false, "reason": "Discusses Q4 2016 guidance, unrelated to Q3 2014 EPS."}
+{"qid": "q018", "passage_id": "5d8318113664-01", "relevant": false, "reason": "Contains only general commentary and no EPS figures for Q3 2014."}
+{"qid": "q018", "passage_id": "78c0d832aab4-02", "relevant": false, "reason": "Focuses on 2016 traffic metrics, not Q3 2014 EPS."}
+{"qid": "q018", "passage_id": "7ac1512b0a26-01", "relevant": false, "reason": "Pertains to Aaron's company, not United Continental."}
+{"qid": "q018", "passage_id": "7b651c86ac21-06", "relevant": false, "reason": "Pertains to Aaron's earnings, not United Continental."}
+{"qid": "q018", "passage_id": "912aec13bff3-05", "relevant": false, "reason": "Pertains to Aaron's earnings, not United Continental."}
+{"qid": "q018", "passage_id": "1bce3a60b06c-00", "relevant": false, "reason": "Pertains to United Technologies, not United Continental."}
+{"qid": "q018", "passage_id": "e6e42e416b32-04", "relevant": false, "reason": "Only mentions 2019 consensus and general growth, no Q3 2014 EPS data."}
+{"qid": "q018", "passage_id": "33be0d59e29e-01", "relevant": false, "reason": "Provides Q3 2018 adjusted EPS, not the requested Q3 2014 figure."}
+{"qid": "q018", "passage_id": "a5ae171ce345-00", "relevant": false, "reason": "Discusses 2016 industry outlook without any Q3 2014 EPS information."}
+{"qid": "q019", "passage_id": "e6ddd54b190a-02", "relevant": false, "reason": "Passage discusses other companies and does not mention Altisource Asset Management Corp. or its net loss per share."}
+{"qid": "q020", "passage_id": "fd611b988b3b-01", "relevant": true, "reason": "Provides the total shareholder return of 111% over the last year including dividends."}
+{"qid": "q020", "passage_id": "eaea9df8569b-00", "relevant": false, "reason": "Only mentions an ex‑dividend date and dividend amount, no TSR information."}
+{"qid": "q020", "passage_id": "782a97355d5b-00", "relevant": false, "reason": "Discusses an ex‑dividend date and dividend amount, no TSR data."}
+{"qid": "q020", "passage_id": "337840712a89-00", "relevant": false, "reason": "Focuses on an ex‑dividend date and dividend amount, lacking TSR details."}
+{"qid": "q020", "passage_id": "dc387e4193f4-00", "relevant": false, "reason": "Provides dividend schedule information, not total shareholder return."}
+{"qid": "q020", "passage_id": "c0022ba73a07-02", "relevant": false, "reason": "Mentions a three‑year TSR figure, not the 12‑month TSR asked for."}
+{"qid": "q020", "passage_id": "5909fddbeab8-00", "relevant": false, "reason": "Describes insider activity; does not contain TSR information."}
+{"qid": "q020", "passage_id": "40422e6d5976-00", "relevant": false, "reason": "Contains dividend date details without any TSR data."}
+{"qid": "q020", "passage_id": "166ffbb3d638-00", "relevant": false, "reason": "Only mentions dividend date and price level, no total shareholder return figure."}
+{"qid": "q020", "passage_id": "5909fddbeab8-01", "relevant": false, "reason": "Discusses insider holdings, unrelated to shareholder return."}
+{"qid": "q020", "passage_id": "b7d466496beb-01", "relevant": false, "reason": "Provides price change over 12 months but does not include dividends or total shareholder return."}
+{"qid": "q019", "passage_id": "39d432e70086-00", "relevant": true, "reason": "Provides the net loss per share for Q1 2016 and compares it to Q1 2015"}
+{"qid": "q019", "passage_id": "39d432e70086-01", "relevant": false, "reason": "Mentions AAMC only in stock price context, no loss per share data"}
+{"qid": "q019", "passage_id": "39d432e70086-02", "relevant": false, "reason": "Contains only copyright notice, no financial data"}
+{"qid": "q019", "passage_id": "e6ddd54b190a-04", "relevant": false, "reason": "Discusses other companies' earnings, not AAMC"}
+{"qid": "q019", "passage_id": "7d17ef7ff2e8-02", "relevant": false, "reason": "About Aaron's Inc., unrelated to AAMC"}
+{"qid": "q019", "passage_id": "e6ddd54b190a-06", "relevant": false, "reason": "Focuses on AutoNation, unrelated to AAMC"}
+{"qid": "q019", "passage_id": "e6ddd54b190a-05", "relevant": false, "reason": "Covers IPG and WBC, not AAMC"}
+{"qid": "q019", "passage_id": "e6ddd54b190a-01", "relevant": false, "reason": "Details McDonald's and Honeywell, not AAMC"}
+{"qid": "q021", "passage_id": "81420bc30e90-01", "relevant": false, "reason": "Mentions other companies' EPS, no AAN non‑GAAP EPS data."}
+{"qid": "q021", "passage_id": "c0b5cd193824-02", "relevant": false, "reason": "Provides only the consensus estimate, no actual AAN non‑GAAP EPS figure."}
+{"qid": "q021", "passage_id": "3f4bf5cf3b45-00", "relevant": false, "reason": "Discusses earnings reaction history, no EPS numbers."}
+{"qid": "q021", "passage_id": "3f4bf5cf3b45-01", "relevant": false, "reason": "Similar reaction‑history content, no EPS data."}
+{"qid": "q021", "passage_id": "2f62c71b84f3-01", "relevant": false, "reason": "Covers unrelated companies; no AAN EPS information."}
+{"qid": "q021", "passage_id": "81420bc30e90-00", "relevant": true, "reason": "States AAN's Q2 non‑GAAP EPS ($0.59) and compares it to the Capital IQ consensus (+$0.02)."}
+{"qid": "q021", "passage_id": "3f4bf5cf3b45-02", "relevant": false, "reason": "Copyright notice, no financial data."}
+{"qid": "q021", "passage_id": "c0b5cd193824-03", "relevant": false, "reason": "Focuses on AutoNation, no AAN EPS details."}
+{"qid": "q023", "passage_id": "7cbc0ff3c177-00", "relevant": true, "reason": "Provides the total dollar amount and per‑share price of Paul Lackey's stock sale."}
+{"qid": "q023", "passage_id": "7cbc0ff3c177-03", "relevant": false, "reason": "Only generic disclaimer, no sale details."}
+{"qid": "q023", "passage_id": "7cbc0ff3c177-04", "relevant": false, "reason": "Contains only contact information, no sale details."}
+{"qid": "q023", "passage_id": "ac910c1462b0-35", "relevant": false, "reason": "Earnings call transcript unrelated to the insider sale."}
+{"qid": "q023", "passage_id": "ac910c1462b0-06", "relevant": false, "reason": "Financial metrics and stock repurchases, not the specific insider sale."}
+{"qid": "q023", "passage_id": "a773941200b1-00", "relevant": false, "reason": "Dividend announcement, no insider sale information."}
+{"qid": "q023", "passage_id": "73bc909e8e05-01", "relevant": false, "reason": "Analyst forecast article, no insider sale details."}
+{"qid": "q023", "passage_id": "73bc909e8e05-00", "relevant": false, "reason": "Analyst forecast article, no insider sale details."}
+{"qid": "q023", "passage_id": "ac910c1462b0-04", "relevant": false, "reason": "Discusses earnings, no insider sale details"}
+{"qid": "q023", "passage_id": "ac910c1462b0-05", "relevant": false, "reason": "Financial metrics only, no insider transaction info"}
+{"qid": "q023", "passage_id": "7cbc0ff3c177-02", "relevant": false, "reason": "Mentions insider sale but lacks amount and per‑share price for Paul Lackey"}
+{"qid": "q023", "passage_id": "ac910c1462b0-12", "relevant": false, "reason": "Product discussion, no insider sale information"}
+{"qid": "q023", "passage_id": "ac910c1462b0-23", "relevant": false, "reason": "Manufacturing update, no insider sale details"}
+{"qid": "q024", "passage_id": "d0183c68529c-00", "relevant": true, "reason": "States that ORLY shares rose 43.1% in 2018, directly answering the question."}
+{"qid": "q024", "passage_id": "7c05e2bb4f7f-00", "relevant": false, "reason": "Discusses 2022 earnings and price movement, no 2018 share‑price data."}
+{"qid": "q024", "passage_id": "1c40369fafb9-07", "relevant": false, "reason": "General discussion of the company in 2022, no 2018 share‑price information."}
+{"qid": "q024", "passage_id": "ef14f3303c59-00", "relevant": false, "reason": "Focuses on 2013 analyst commentary, unrelated to 2018 share price."}
+{"qid": "q024", "passage_id": "a0328f7999c4-00", "relevant": false, "reason": "Details 2013 earnings, not 2018 share‑price performance."}
+{"qid": "q024", "passage_id": "1012205bd855-00", "relevant": false, "reason": "Covers 2014 earnings, no mention of 2018 share‑price change."}
+{"qid": "q024", "passage_id": "7c05e2bb4f7f-01", "relevant": false, "reason": "Mentions 2022 stock movement, not the 2018 percentage increase."}
+{"qid": "q024", "passage_id": "1012205bd855-02", "relevant": false, "reason": "Provides 2014 financial details, no 2018 share‑price data."}
+{"qid": "q024", "passage_id": "1012205bd855-03", "relevant": false, "reason": "Discusses 2014 guidance and earnings, no 2018 share price data."}
+{"qid": "q024", "passage_id": "da087b0c4393-02", "relevant": false, "reason": "Mentions a stock pop in 2015, not the 2018 price change."}
+{"qid": "q024", "passage_id": "070dcff74590-03", "relevant": false, "reason": "Focuses on 2023 outlook, no 2018 share price information."}
+{"qid": "q024", "passage_id": "070dcff74590-00", "relevant": false, "reason": "Describes 2023 trading activity, not 2018 price movement."}
+{"qid": "q024", "passage_id": "e49428fe3682-04", "relevant": false, "reason": "Provides 2018 earnings expectations, not the share price increase percentage."}
+{"qid": "q025", "passage_id": "07d305fcdd38-00", "relevant": true, "reason": "Mentions Wynn Resorts shares slid over -3% after closure of sports betting app."}
+{"qid": "q025", "passage_id": "656127631721-00", "relevant": true, "reason": "Repeats same information about Wynn Resorts sliding over -3% after closure."}
+{"qid": "q025", "passage_id": "e837d45ac2de-04", "relevant": false, "reason": "No mention of Wynn Resorts or the sports betting app closure."}
+{"qid": "q025", "passage_id": "9df8343e1e4b-01", "relevant": false, "reason": "No mention of Wynn Resorts or the relevant event."}
+{"qid": "q025", "passage_id": "9172714fa55f-04", "relevant": false, "reason": "Irrelevant to Wynn Resorts or the sports betting app closure."}
+{"qid": "q025", "passage_id": "327e7f9c44e6-00", "relevant": false, "reason": "Discusses Aaron's stock, unrelated to Wynn Resorts."}
+{"qid": "q025", "passage_id": "07d305fcdd38-07", "relevant": false, "reason": "Does not mention Wynn Resorts or the closure event."}
+{"qid": "q025", "passage_id": "ff31f2be272f-00", "relevant": false, "reason": "Focuses on Aaron's Company, unrelated to Wynn Resorts."}
+{"qid": "q025", "passage_id": "656127631721-07", "relevant": false, "reason": "Passage discusses unrelated companies and does not mention Wynn Resorts or its share movement."}
+{"qid": "q026", "passage_id": "55eaa298e974-00", "relevant": false, "reason": "Passage discusses Unity options, not Chevron."}
+{"qid": "q026", "passage_id": "75ed940b429b-01", "relevant": false, "reason": "Passage discusses AAON and RH options, not Chevron."}
+{"qid": "q026", "passage_id": "aafeca353c68-01", "relevant": false, "reason": "Passage discusses SAM and FLT options, not Chevron."}
+{"qid": "q026", "passage_id": "223f5d0cd0d3-01", "relevant": false, "reason": "Passage discusses RAMP and QCOM options, not Chevron."}
+{"qid": "q027", "passage_id": "8c4db89b4a57-02", "relevant": false, "reason": "No mention of Mark Newton or gold price projection."}
+{"qid": "q027", "passage_id": "8c4db89b4a57-03", "relevant": false, "reason": "Discusses gold ETFs only, no price projection by Mark Newton."}
+{"qid": "q027", "passage_id": "4428de702a1d-00", "relevant": false, "reason": "About Agilent earnings, unrelated to gold price."}
+{"qid": "q027", "passage_id": "a18c29bdd595-01", "relevant": false, "reason": "Focuses on Advance Auto Parts metrics, not gold."}
+{"qid": "q027", "passage_id": "59484e9333d4-03", "relevant": false, "reason": "Analyzes Agilent earnings, no gold information."}
+{"qid": "q027", "passage_id": "fbc0d152b8b9-02", "relevant": false, "reason": "Discusses AAON stock, unrelated to gold price projection."}
+{"qid": "q028", "passage_id": "b74a96332fa4-00", "relevant": true, "reason": "Provides the percentage gain (19%) for ATA ADRs on the BNY Mellon Asia 50 ADR Index on Monday."}
+{"qid": "q028", "passage_id": "521c37d039e5-00", "relevant": false, "reason": "Describes ATA gain on Wednesday, not Monday."}
+{"qid": "q028", "passage_id": "f7cc8796eb7f-00", "relevant": false, "reason": "Describes ATA gain on Tuesday, not Monday."}
+{"qid": "q028", "passage_id": "a924023fc5bc-00", "relevant": false, "reason": "Monday trading but refers to a different index (Bank of New York Mellon Asia ADR Index) and different date."}
+{"qid": "q028", "passage_id": "9e78159ef752-00", "relevant": false, "reason": "Describes ATA gain on Wednesday, not Monday."}
+{"qid": "q028", "passage_id": "5020fd3dacc0-00", "relevant": false, "reason": "Describes ATA gain on Thursday, not Monday."}
+{"qid": "q027", "passage_id": "8c4db89b4a57-00", "relevant": true, "reason": "Contains Mark Newton's projected gold price ($2500) and mentions it is about 22% above current levels."}
+{"qid": "q027", "passage_id": "8c4db89b4a57-04", "relevant": false, "reason": "Only discusses gold ETFs; no price projection or current gold level."}
+{"qid": "q027", "passage_id": "a8df1eefe0cb-00", "relevant": false, "reason": "About Agilent Technologies; unrelated to gold price projection."}
+{"qid": "q027", "passage_id": "5a11a0dfe348-00", "relevant": false, "reason": "Focuses on Agilent stock analysis; no gold information."}
+{"qid": "q027", "passage_id": "0202ba2bbee5-00", "relevant": false, "reason": "Again about Agilent stock; no gold price details."}
+{"qid": "q027", "passage_id": "63da724fce3d-01", "relevant": false, "reason": "Discusses Agilent analyst targets; irrelevant to gold."}
+{"qid": "q027", "passage_id": "8c4db89b4a57-01", "relevant": false, "reason": "General commentary on gold as safe haven, but no specific price projection or current level."}
+{"qid": "q027", "passage_id": "63da724fce3d-00", "relevant": false, "reason": "Another Agilent-focused article; no gold price information."}
+{"qid": "q030", "passage_id": "5b92b4cf90e2-00", "relevant": false, "reason": "Discusses unrelated June 2026 options, not the April 18 2023 trade."}
+{"qid": "q030", "passage_id": "13d11a1905ab-00", "relevant": false, "reason": "Describes 2018 options, unrelated to the April 2023 trade."}
+{"qid": "q030", "passage_id": "afbeffda0600-00", "relevant": false, "reason": "Covers 2021 options, not the April 2023 unusual put trade."}
+{"qid": "q030", "passage_id": "13d11a1905ab-01", "relevant": false, "reason": "Provides analysis of a 2018 put, no info on the April 2023 trade."}
+{"qid": "q030", "passage_id": "7a36e6ef4664-00", "relevant": false, "reason": "Mentions August 2023 options, not the April 2023 unusual trade."}
+{"qid": "q030", "passage_id": "9575ec446cc9-00", "relevant": true, "reason": "Specifies the size ($155.72K), strike price ($14.00), and expiration date (May 19 2023) of the April 18 2023 unusual put trade."}
+{"qid": "q030", "passage_id": "9575ec446cc9-01", "relevant": false, "reason": "Repeats commentary without the trade size, strike, or expiration details."}
+{"qid": "q030", "passage_id": "5b92b4cf90e2-01", "relevant": false, "reason": "Again about June 2026 options, unrelated to the April 2023 trade."}
+{"qid": "q030", "passage_id": "13d11a1905ab-02", "relevant": false, "reason": "Discusses unrelated 2018 options, not the April 18 2023 large put trade."}
+{"qid": "q029", "passage_id": "0da6ab67f605-00", "relevant": true, "reason": "Provides the cash dividend per share ($0.4157) and ex‑dividend date (June 5, 2013) for Canadian National Railway."}
+{"qid": "q029", "passage_id": "6250d95fe714-00", "relevant": false, "reason": "Discusses Coca‑Cola Enterprises dividend, not Canadian National Railway."}
+{"qid": "q029", "passage_id": "0da6ab67f605-01", "relevant": false, "reason": "Only mentions ETFs holding CNI, no dividend amount or dates."}
+{"qid": "q029", "passage_id": "80098cfe2c93-00", "relevant": false, "reason": "Pertains to Taiwan Semiconductor, unrelated to CNI."}
+{"qid": "q029", "passage_id": "7b5794fe8f69-00", "relevant": false, "reason": "Pertains to Aaron's, Inc., unrelated to CNI."}
+{"qid": "q031", "passage_id": "e2fe878bda47-00", "relevant": true, "reason": "Provides the session low price of $23.66 after the secondary offering announcement."}
+{"qid": "q031", "passage_id": "e2fe878bda47-01", "relevant": false, "reason": "Mentions only other companies and no price information for Cadence Bancorporation."}
+{"qid": "q031", "passage_id": "e2fe878bda47-02", "relevant": false, "reason": "Contains only a copyright notice, no relevant data."}
+{"qid": "q031", "passage_id": "b63491049fa8-02", "relevant": false, "reason": "Discusses unrelated companies (AT&T, Citigroup, Snap) and no Cadence information."}
+{"qid": "q031", "passage_id": "7aef1b67062b-02", "relevant": false, "reason": "Focuses on commodity and macro data, no Cadence Bancorporation details."}
+{"qid": "q031", "passage_id": "eabb611ea7fd-03", "relevant": false, "reason": "Describes Macy's stock lows, unrelated to Cadence Bancorporation."}
+{"qid": "q031", "passage_id": "eabb611ea7fd-05", "relevant": false, "reason": "Discusses Envision Healthcare, not Cadence Bancorporation."}
+{"qid": "q031", "passage_id": "166d9454d7c2-01", "relevant": false, "reason": "Analyzes Applied Optoelectronics, no Cadence Bancorporation information."}
+{"qid": "q031", "passage_id": "01e2e1146e54-00", "relevant": false, "reason": "Discusses Applied Optoelectronics, unrelated to Cadence Bancorp offering."}
+{"qid": "q031", "passage_id": "552821eb519b-01", "relevant": false, "reason": "Focuses on Best Buy, not Cadence Bancorp."}
+{"qid": "q031", "passage_id": "beda9c76d302-01", "relevant": false, "reason": "Covers General Electric and other companies, no Cadence Bancorp info."}
+{"qid": "q033", "passage_id": "efd601cccd7d-00", "relevant": true, "reason": "Provides the current bid price (80 cents) for the $25.00 put option expiring Oct 18."}
+{"qid": "q033", "passage_id": "efd601cccd7d-01", "relevant": true, "reason": "Gives the annualized YieldBoost return (19.15%) for the same $25.00 put option."}
+{"qid": "q033", "passage_id": "39e50cd7a898-00", "relevant": false, "reason": "Discusses dividend and stock price, not the option bid or YieldBoost."}
+{"qid": "q033", "passage_id": "39e50cd7a898-01", "relevant": false, "reason": "Mentions ETFs holding AAN, no option bid or YieldBoost information."}
+{"qid": "q033", "passage_id": "ebdc0a033936-00", "relevant": false, "reason": "Analyzes earnings outlook, unrelated to the specific option details."}
+{"qid": "q033", "passage_id": "d1daef73342f-03", "relevant": false, "reason": "Focuses on Best Buy earnings, not AAN option data."}
+{"qid": "q033", "passage_id": "46bda94b090c-00", "relevant": false, "reason": "Pertains to Lazard dividend information, irrelevant to AAN option."}
+{"qid": "q033", "passage_id": "2db9a05827ff-00", "relevant": false, "reason": "Pertains to Canadian National Railway dividend, unrelated to AAN option."}
+{"qid": "q032", "passage_id": "166ffbb3d638-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (April 09, 2019)."}
+{"qid": "q032", "passage_id": "782a97355d5b-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (April 12, 2021)."}
+{"qid": "q032", "passage_id": "40422e6d5976-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (April 11, 2017)."}
+{"qid": "q032", "passage_id": "dc387e4193f4-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (April 07, 2016)."}
+{"qid": "q032", "passage_id": "1009581c8741-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (April 09, 2015)."}
+{"qid": "q032", "passage_id": "eaea9df8569b-00", "relevant": true, "reason": "Provides cash dividend per share ($0.05) and ex‑dividend date (December 12, 2012)."}
+{"qid": "q032", "passage_id": "a6eaa6d7b386-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (March 26, 2013)."}
+{"qid": "q032", "passage_id": "337840712a89-00", "relevant": true, "reason": "Provides cash dividend per share ($0.02) and ex‑dividend date (November 12, 2014)."}
+{"qid": "q033", "passage_id": "735425897f1a-01", "relevant": false, "reason": "Does not mention Aaron's or the specific option details"}
+{"qid": "q034", "passage_id": "b78de1861386-00", "relevant": false, "reason": "Discusses Applied Optoelectronics, not Alpha & Omega Semiconductor share price movement."}
+{"qid": "q034", "passage_id": "1ec4427dd9e2-01", "relevant": false, "reason": "Only mentions AOSL earnings estimate, no share price rise information."}
+{"qid": "q034", "passage_id": "bd7613aca924-00", "relevant": false, "reason": "Focuses on AAON stock, unrelated to AOSL."}
+{"qid": "q034", "passage_id": "1ec4427dd9e2-02", "relevant": false, "reason": "Contains generic Zacks boilerplate and a brief mention of AOSL report, but no price rise data."}
+{"qid": "q034", "passage_id": "b6f117b9bf69-00", "relevant": true, "reason": "Provides the exact percentage rise (over 9%) for AOSL when it moved above its $6.99‑$7.65 range."}
+{"qid": "q034", "passage_id": "b6f117b9bf69-01", "relevant": false, "reason": "Contains only generic promotional text, no percentage information for AOSL."}
+{"qid": "q034", "passage_id": "fe439bb77efa-00", "relevant": false, "reason": "Discusses Applied Optoelectronics, not Alpha & Omega Semiconductor."}
+{"qid": "q034", "passage_id": "efb0f6b28100-00", "relevant": false, "reason": "Focuses on Applied Optoelectronics, not Alpha & Omega Semiconductor."}
+{"qid": "q034", "passage_id": "22e2a654c0cf-00", "relevant": false, "reason": "Describes Applied Optoelectronics performance, unrelated to AOSL."}
+{"qid": "q034", "passage_id": "672b13075d63-00", "relevant": false, "reason": "Mentions Applied Optoelectronics stock movement, not AOSL."}
+{"qid": "q034", "passage_id": "807cdc25f442-00", "relevant": false, "reason": "Reports Applied Optoelectronics jump, not Alpha & Omega Semiconductor."}
+{"qid": "q034", "passage_id": "684b9653646f-00", "relevant": false, "reason": "Pertains to AAON Inc., a different company."}
+{"qid": "q035", "passage_id": "3c2f2fb96fb3-00", "relevant": false, "reason": "Only mentions net income ratio selection, no 12‑month net profit margin from Zacks"}
+{"qid": "q036", "passage_id": "d90298d4a62f-00", "relevant": true, "reason": "Provides the implied 12‑month analyst target price for USLB."}
+{"qid": "q036", "passage_id": "7ebfbe31a498-00", "relevant": false, "reason": "Discusses a different ETF (OMFL), not USLB."}
+{"qid": "q036", "passage_id": "d90298d4a62f-01", "relevant": true, "reason": "Contains both the implied target price and the percentage upside for USLB."}
+{"qid": "q036", "passage_id": "2aa8fc1aa6e0-00", "relevant": false, "reason": "Pertains to IVW, not USLB."}
+{"qid": "q036", "passage_id": "522cac8abb9f-00", "relevant": false, "reason": "Pertains to PSCI, not USLB."}
+{"qid": "q036", "passage_id": "f64b52016b5e-00", "relevant": false, "reason": "Pertains to SCIU, not USLB."}
+{"qid": "q036", "passage_id": "7586cdba407a-00", "relevant": false, "reason": "Pertains to XMMO, not USLB."}
+{"qid": "q036", "passage_id": "7ebfbe31a498-01", "relevant": false, "reason": "Pertains to OMFL, not USLB."}
+{"qid": "q035", "passage_id": "c79701e9fd39-01", "relevant": true, "reason": "Provides the 12‑month net profit margin for iRadimed (IRMD) as almost 24%"}
+{"qid": "q035", "passage_id": "3c2f2fb96fb3-02", "relevant": true, "reason": "States the 12‑month net profit margin for iRadimed (IRMD) as almost 24%"}
+{"qid": "q035", "passage_id": "cd90ef177da0-01", "relevant": false, "reason": "Mentions other companies only; no IRMD margin information"}
+{"qid": "q035", "passage_id": "c79701e9fd39-00", "relevant": false, "reason": "Only lists iRadimed among stocks without giving its margin"}
+{"qid": "q035", "passage_id": "c79701e9fd39-07", "relevant": false, "reason": "Lists iRadimed but does not provide its net profit margin"}
+{"qid": "q035", "passage_id": "1f4f0c62d5ef-02", "relevant": false, "reason": "No mention of iRadimed or its margin"}
+{"qid": "q035", "passage_id": "cd90ef177da0-02", "relevant": false, "reason": "No iRadimed information present"}
+{"qid": "q035", "passage_id": "3c2f2fb96fb3-01", "relevant": false, "reason": "Mentions only other stocks; iRadimed margin not included"}
+{"qid": "q036", "passage_id": "6bee4ed4ae0b-00", "relevant": false, "reason": "Discusses a different ETF (EWMC) and does not provide target price for USLB"}
+{"qid": "q037", "passage_id": "6b285c586cb1-00", "relevant": true, "reason": "Contains the Zacks consensus estimate and YoY increase for AWS Q4 2022"}
+{"qid": "q037", "passage_id": "6b285c586cb1-04", "relevant": false, "reason": "Only generic promotional content, no estimate data"}
+{"qid": "q037", "passage_id": "6b285c586cb1-05", "relevant": false, "reason": "Contains only stock report links, no estimate data"}
+{"qid": "q037", "passage_id": "6b285c586cb1-02", "relevant": false, "reason": "Discusses customer picks and rankings, no estimate data"}
+{"qid": "q037", "passage_id": "6b285c586cb1-01", "relevant": false, "reason": "Describes AWS product launches, no estimate or YoY figure"}
+{"qid": "q037", "passage_id": "937912ffa893-02", "relevant": false, "reason": "Pertains to AMETEK, unrelated company"}
+{"qid": "q037", "passage_id": "6b285c586cb1-03", "relevant": false, "reason": "Only mentions other companies' performance, no AWS estimate"}
+{"qid": "q037", "passage_id": "937912ffa893-00", "relevant": false, "reason": "About AMETEK earnings, unrelated to AWS"}
+{"qid": "q038", "passage_id": "91c471f1985e-00", "relevant": false, "reason": "No mention of Visa share decline or relevant event."}
+{"qid": "q038", "passage_id": "b060798f2783-00", "relevant": false, "reason": "Does not discuss Visa or the specific Dow drop below 15,000."}
+{"qid": "q038", "passage_id": "41f0d1fb34d6-00", "relevant": false, "reason": "Irrelevant company and no Visa information."}
+{"qid": "q039", "passage_id": "d6359b1c351e-00", "relevant": true, "reason": "Provides AUM and expense ratio for AAAU after mentioning its 52‑week high."}
+{"qid": "q039", "passage_id": "d6359b1c351e-01", "relevant": false, "reason": "Contains only promotional text, no AUM or expense information."}
+{"qid": "q039", "passage_id": "9e03d3418eb2-04", "relevant": false, "reason": "Mentions AAAU but gives no AUM or expense ratio details."}
+{"qid": "q039", "passage_id": "9e03d3418eb2-05", "relevant": true, "reason": "States AUM and expense ratio for AAAU in context of its performance."}
+{"qid": "q039", "passage_id": "9e03d3418eb2-06", "relevant": false, "reason": "Only lists ETF names without AUM or expense data."}
+{"qid": "q039", "passage_id": "9e03d3418eb2-03", "relevant": false, "reason": "Discusses other ETFs; no AAAU AUM or expense information."}
+{"qid": "q038", "passage_id": "cad81d1a565f-01", "relevant": true, "reason": "Mentions Visa's 2.2% drop when Dow fell below 15,000, directly answering the question."}
+{"qid": "q038", "passage_id": "8c80a1e88f93-02", "relevant": false, "reason": "Discusses Dow level unrelated to 15,000 and no Visa data."}
+{"qid": "q038", "passage_id": "38ae5ef1390b-00", "relevant": false, "reason": "Covers Dow decline in 2023 with no mention of Visa or 15,000 level."}
+{"qid": "q038", "passage_id": "2aefb9da83c5-01", "relevant": false, "reason": "Pre‑market commentary, no Visa or 15,000 reference."}
+{"qid": "q038", "passage_id": "cad81d1a565f-00", "relevant": false, "reason": "General discussion of Dow around 15,000 but no Visa percentage."}
+{"qid": "q038", "passage_id": "562e98a2618a-02", "relevant": false, "reason": "Dow decline in 2023, no Visa or 15,000 mention."}
+{"qid": "q038", "passage_id": "ab0f9f4aaae2-02", "relevant": false, "reason": "Dow above 15,000 in 2023, no Visa data."}
+{"qid": "q038", "passage_id": "5a63f5a37a8e-01", "relevant": false, "reason": "Dow above 15,000 in 2013, no Visa information."}
+{"qid": "q040", "passage_id": "ae3b5e5b23be-01", "relevant": false, "reason": "Mentions Apple but provides no EPS forecast or revision count for Dec 2021 quarter."}
+{"qid": "q040", "passage_id": "2539dbe694b7-02", "relevant": false, "reason": "Mentions Apple but gives EPS forecast for Mar 2023 quarter, not Dec 2021."}
+{"qid": "q040", "passage_id": "92267bad7d3a-02", "relevant": false, "reason": "Provides EPS forecast and revisions for Dec 2020, not Dec 2021."}
+{"qid": "q040", "passage_id": "7278ce95386a-02", "relevant": false, "reason": "Mentions EPS forecast for Sep 2020 quarter, not Dec 2021."}
+{"qid": "q040", "passage_id": "0f0ed368759e-00", "relevant": false, "reason": "Discusses 2012 quarter, unrelated to Dec 2021."}
+{"qid": "q040", "passage_id": "8fc746000a68-01", "relevant": false, "reason": "Gives data for Mar 2021 quarter, not Dec 2021."}
+{"qid": "q040", "passage_id": "ee732775823d-01", "relevant": false, "reason": "Covers Jun 2023 quarter, not Dec 2021."}
+{"qid": "q040", "passage_id": "a3ddc09a60c0-01", "relevant": false, "reason": "Contains no information about Dec 2021 quarter."}
+{"qid": "q040", "passage_id": "d42988d533a6-01", "relevant": false, "reason": "About Aaron's company, not Apple or Dec 2021."}
+{"qid": "q040", "passage_id": "96c3b3189016-01", "relevant": false, "reason": "Provides EPS forecast for Dec 2012 quarter, not Dec 2021."}
+{"qid": "q022", "passage_id": "9f2d9d5a76ae-01", "relevant": true, "reason": "Provides strategic benefits of the acquisition and states that over 100 TomTec employees will join Philips' Ultrasound Business Group."}
+{"qid": "q022", "passage_id": "9f2d9d5a76ae-00", "relevant": false, "reason": "Mentions strategic intent but does not give employee integration details."}
+{"qid": "q022", "passage_id": "9f2d9d5a76ae-02", "relevant": false, "reason": "Discusses broader company performance without specific acquisition benefits or employee numbers."}
+{"qid": "q022", "passage_id": "f782c4c55867-00", "relevant": false, "reason": "Focuses on a different acquisition (CardioProlific) and lacks relevant details."}
+{"qid": "q022", "passage_id": "9f2d9d5a76ae-03", "relevant": false, "reason": "Contains unrelated financial commentary and no information about TomTec benefits or employee count."}
+{"qid": "q022", "passage_id": "9f2d9d5a76ae-04", "relevant": false, "reason": "Irrelevant stock market commentary, no mention of TomTec acquisition benefits or employee integration."}
+{"qid": "q026", "passage_id": "e4d6cd647be8-00", "relevant": true, "reason": "Provides total CVX option contracts and percentage of average daily volume."}
+{"qid": "q026", "passage_id": "da9588526d14-05", "relevant": false, "reason": "Discusses buybacks and dividend, no option volume data."}
+{"qid": "q026", "passage_id": "112d137da3ec-01", "relevant": false, "reason": "About SKX options, not CVX."}
+{"qid": "q026", "passage_id": "a19232bcebce-00", "relevant": false, "reason": "About FedEx options, not CVX."}
+{"qid": "q026", "passage_id": "852ecc777c97-01", "relevant": false, "reason": "About POOL and A options, not CVX."}
+{"qid": "q026", "passage_id": "e4d6cd647be8-01", "relevant": false, "reason": "Mentions CVX in title but contains no CVX option data."}
+{"qid": "q026", "passage_id": "1eb3dd18dc2b-00", "relevant": false, "reason": "Focuses on IGT options, not CVX."}
+{"qid": "q026", "passage_id": "112d137da3ec-00", "relevant": false, "reason": "Focuses on NBIX options, not CVX."}
+{"qid": "q002", "passage_id": "71f9906b46d8-04", "relevant": false, "reason": "Does not mention capital allocation or job numbers for the Iowa plant"}
+{"qid": "q001", "passage_id": "42db81e20738-00", "relevant": false, "reason": "The passage discusses price and earnings but does not mention the RSI reading."}
+{"qid": "q001", "passage_id": "92c0155546f7-01", "relevant": false, "reason": "The passage covers analyst estimates and rankings, with no RSI information."}
+{"qid": "q007", "passage_id": "b5717ec2bbe1-04", "relevant": false, "reason": "Does not mention Golden Heaven Group Holdings Ltd. or pre‑market price on Sep 15 2023."}
+{"qid": "q007", "passage_id": "04d5fc1534c4-02", "relevant": false, "reason": "No reference to GDHG or the specific pre‑market price/gain on the given date."}
+{"qid": "q009", "passage_id": "44febd3ad621-01", "relevant": false, "reason": "Discusses other companies' P/E ratios, not Adecoagro S.A."}
+{"qid": "q009", "passage_id": "99162adeaeb3-01", "relevant": false, "reason": "Focuses on Advance Auto Parts earnings, no mention of Adecoagro's P/E."}
+{"qid": "q010", "passage_id": "7b3a4fd4ca28-00", "relevant": false, "reason": "Discusses Q3 2016 earnings, not the Q4 2016 season or February 2017 data."}
+{"qid": "q015", "passage_id": "253fa14799a4-08", "relevant": false, "reason": "Does not mention SPY, IVV, VOO or assets under management"}
+{"qid": "q020", "passage_id": "a6eaa6d7b386-00", "relevant": false, "reason": "Only mentions a single dividend and price data, not the total 12‑month shareholder return."}
+{"qid": "q019", "passage_id": "9cda7498be1f-00", "relevant": false, "reason": "Passage discusses Advance Auto Parts earnings, not Altisource Asset Management net loss per share."}
+{"qid": "q026", "passage_id": "7a67b483c65a-01", "relevant": false, "reason": "Passage discusses STX and ZION options, no Chevron data."}
+{"qid": "q026", "passage_id": "bee1e71cb189-01", "relevant": false, "reason": "Passage discusses RGR and AMZN options, no Chevron data."}
+{"qid": "q023", "passage_id": "ac910c1462b0-03", "relevant": false, "reason": "Passage is an earnings call transcript and does not mention Paul Lackey or the stock sale details."}
+{"qid": "q031", "passage_id": "eabb611ea7fd-00", "relevant": false, "reason": "Does not mention Cadence Bancorporation or its share price."}
+{"qid": "q031", "passage_id": "7aef1b67062b-01", "relevant": false, "reason": "No reference to Cadence Bancorporation or the secondary offering."}
+{"qid": "q034", "passage_id": "96bd5d309f8c-00", "relevant": false, "reason": "Discusses a different company (Applied Optoelectronics) and does not mention Alpha & Omega Semiconductor or the share price rise."}
+{"qid": "q037", "passage_id": "fe7ed0765056-04", "relevant": false, "reason": "Passage discusses Waters earnings, not Amazon AWS sales."}
+{"qid": "q038", "passage_id": "68167965391f-01", "relevant": false, "reason": "Does not mention Visa or the specific decline asked."}
+{"qid": "q038", "passage_id": "e837d45ac2de-00", "relevant": false, "reason": "No reference to Visa share decline or the Dow falling below 15,000."}

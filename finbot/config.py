@@ -78,8 +78,8 @@ def get_settings() -> Settings:
         min_article_words=_env_int("FINBOT_MIN_ARTICLE_WORDS", 80),
         seed=_env_int("FINBOT_SEED", 42),
         top_k=_env_int("FINBOT_TOP_K", 5),
-        fetch_k=_env_int("FINBOT_FETCH_K", 30),
+        fetch_k=_env_int("FINBOT_FETCH_K", 20),
         reranker_model=_env("FINBOT_RERANKER", "ms-marco-MiniLM-L-12-v2"),
-        rerank_max_length=_env_int("FINBOT_RERANK_MAX_LENGTH", 384),
+        rerank_max_length=_env_int("FINBOT_RERANK_MAX_LENGTH", 256),
         cache_size=_env_int("FINBOT_CACHE_SIZE", 512),
     )

@@ -10,7 +10,9 @@ How the labels are made (TREC-style pooling with an LLM judge):
    analyst might ask that the article answers. Every other query gets a date
    window of +/- WINDOW_DAYS around the seed article's date; the rest search
    all dates. This tests retrieval with and without the date filter.
-3. Candidate pool, all inside the query's date window: the top POOL_DEPTH
+3. Candidate pool, all inside the query's date window, built with the
+   current retrieval settings (re-running after a settings change only
+   labels the new candidates; old labels are kept): the top POOL_DEPTH
    passages of every configuration that evaluate.py scores (FAISS alone and
    FAISS + each reranker), plus BM25 keyword search's top POOL_DEPTH. BM25 is
    an independent system, so the pool is not only what our own retriever
@@ -310,11 +312,14 @@ def main() -> None:
     # ---- 4. assemble ----
     by_qid = {q.qid: q for q in queries}
     for r in read_jsonl(labels_file):
-        if r["qid"] in by_qid and r["passage_id"] in pools[r["qid"]]:
+        # Keep every label ever made for the query, not only the current pool:
+        # pools from earlier settings (e.g. another fetch_k or reranker token
+        # limit) stay labelled, so those configurations can still be scored.
+        if r["qid"] in by_qid:
             by_qid[r["qid"]].judgements.append(Judgement(r["passage_id"], r["relevant"], r["reason"]))
     for q in queries:  # keep the last label if a pair was labelled twice
         q.judgements = list({j.passage_id: j for j in q.judgements}.values())
-    missing = total_pairs - sum(len(q.judgements) for q in queries)
+    missing = sum(1 for q in queries for pid in pools[q.qid] if pid not in q.judged)
     if missing:
         print(f"{missing} pairs still unlabelled. Re-run the same command to finish (progress is saved).")
         return
@@ -329,8 +334,9 @@ def main() -> None:
         "index_built_at": store.manifest.get("built_at"),
         "window_days": WINDOW_DAYS,
         "pool": {"depth": POOL_DEPTH, "configs": ["FAISS only"] + [f"FAISS + {r}" for r in POOL_RERANKERS], "plus": "BM25"},
+        "pool_retrieval_settings": {"fetch_k": settings.fetch_k, "rerank_max_length": settings.rerank_max_length},
         "judge_batch": args.batch,
-        "judged_pairs": total_pairs,
+        "judged_pairs": sum(len(q.judgements) for q in queries),
         "relevant_pairs": sum(len(q.relevant) for q in queries),
         "queries_with_no_relevant": sum(1 for q in queries if not q.relevant),
     }

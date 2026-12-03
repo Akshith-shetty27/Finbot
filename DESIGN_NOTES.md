@@ -96,13 +96,20 @@ Written to be read before an interview: each entry is a likely question.
 - FAISS is a *bi-encoder*: query and passage are embedded separately. A
   *cross-encoder* reads (query, passage) together and judges relevance much
   better, but is too slow to run on 12K passages. Two stages: FAISS takes
-  the top `fetch_k=30`, the cross-encoder reorders them, and the top `k=5`
+  the top `fetch_k=20`, the cross-encoder reorders them, and the top `k=5`
   are kept.
 - FlashRank runs MS MARCO cross-encoders on ONNX on the CPU, with no API
-  cost. Two models are compared in the eval: `ms-marco-MiniLM-L-12-v2`
-  (more accurate, about 340 ms for 30 passages) and
-  `ms-marco-TinyBERT-L-2-v2` (about 19 ms). The default is chosen from the
-  measured precision/latency trade-off (see README results).
+  cost. Two models were compared on the labelled queries:
+  - `ms-marco-MiniLM-L-12-v2` raised P@1 from 0.825 (FAISS only) to 0.95.
+  - `ms-marco-TinyBERT-L-2-v2` was much faster, but its P@1 stayed at 0.825.
+  MiniLM is the default.
+- **Tuning, measured not guessed:** the benchmark showed reranking was 98%
+  of uncached latency (about 1 s at 30 candidates x 384 tokens). The cost
+  scales with candidates x tokens, so `scripts/sweep_rerank.py` swept both:
+  - 20 candidates at 256 tokens keeps P@1 = 0.95 at 389 ms p50, which is
+    2.5x faster. This is the default.
+  - 10 candidates reaches 195 ms, but P@1 falls to 0.925.
+  - The choice is a precision/latency trade-off, with numbers on both sides.
 - Ties in the rerank score are broken by the dense score.
 
 ## 7. Caching: two LRU layers

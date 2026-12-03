@@ -41,6 +41,9 @@ def score_run(queries: list[EvalQuery], runs: dict[str, list[str]], k: int) -> d
                 f"Hit@{k}": hit_at_k(got, q.relevant, k),
                 f"MRR@{k}": reciprocal_rank(got, q.relevant, k),
                 "unjudged_in_top_k": sum(1 for pid in got[:k] if pid not in q.judged),
+                # Best P@k any system could reach: a query with 1 relevant
+                # passage can score at most 1/k. Shown so P@k is not misread.
+                f"max_possible_P@{k}": min(len(q.relevant), k) / k,
             }
         )
     return {name: round(mean(r[name] for r in rows), 4) for name in rows[0]} | {"n": len(rows)}
@@ -99,7 +102,7 @@ def main() -> None:
 
 def render_markdown(r: dict) -> str:
     k = r["k"]
-    cols = ["P@1", "P@3", f"P@{k}", f"Hit@{k}", f"MRR@{k}", "unjudged_in_top_k"]
+    cols = ["P@1", "P@3", f"P@{k}", f"max_possible_P@{k}", f"Hit@{k}", f"MRR@{k}", "unjudged_in_top_k"]
     lines = [
         "# FinBot retrieval evaluation",
         "",
@@ -123,6 +126,8 @@ def render_markdown(r: dict) -> str:
         "## How to read this",
         "",
         f"- **P@{k}** (precision at {k}): of the {k} passages shown to the LLM, the share the judge marked relevant, averaged over queries.",
+        f"- **max_possible_P@{k}**: the P@{k} a perfect ranker would get. Most test questions have only one or two relevant passages in the whole index, which caps P@{k}; compare P@{k} with this ceiling, not with 1.0.",
+        "- **P@1**: share of queries whose top passage is relevant.",
         f"- **Hit@{k}**: share of queries with at least one relevant passage in the top {k}.",
         f"- **MRR@{k}**: 1 / rank of the first relevant passage in the top {k} (0 if none), averaged.",
         "- **unjudged_in_top_k**: retrieved passages that were never labelled (counted as not relevant, so precision can only be under-stated).",

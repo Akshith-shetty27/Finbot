@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-03T12:18:26+00:00",
+  "workers": 1,
+  "k": 5,
+  "fetch_k": 20,
+  "unique_queries": 40,
+  "mixed_stream": {
+    "queries": 300,
+    "zipf_s": 1.0
+  },
+  "index_passages": 12004,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker": "ms-marco-MiniLM-L-12-v2",
+  "machine": "Darwin arm64 (arm), Python 3.11.15",
+  "results": {
+    "no_cache": {
+      "queries": 40,
+      "wall_seconds": 16.49,
+      "queries_per_minute": 145.5,
+      "p50_ms": 411.306,
+      "p95_ms": 419.772,
+      "mean_ms": 412.268,
+      "cache_hit_rate": 0.0,
+      "mean_stage_ms_on_misses": {
+        "embed": 12.4,
+        "search": 0.3,
+        "rerank": 399.5
+      }
+    },
+    "cache_warm": {
+      "queries": 40,
+      "wall_seconds": 0.0,
+      "queries_per_minute": 10524377.0,
+      "p50_ms": 0.004,
+      "p95_ms": 0.006,
+      "mean_ms": 0.005,
+      "cache_hit_rate": 1.0,
+      "mean_stage_ms_on_misses": {}
+    },
+    "mixed": {
+      "queries": 300,
+      "wall_seconds": 15.8,
+      "queries_per_minute": 1138.9,
+      "p50_ms": 0.004,
+      "p95_ms": 413.679,
+      "mean_ms": 52.682,
+      "cache_hit_rate": 0.873,
+      "mean_stage_ms_on_misses": {
+        "embed": 13.4,
+        "search": 0.3,
+        "rerank": 402.2
+      }
+    }
+  }
+}

@@ -66,9 +66,9 @@ def run(retriever: FinBotRetriever, stream: list[EvalQuery], k: int, use_cache: 
         "queries": len(samples),
         "wall_seconds": round(elapsed, 2),
         "queries_per_minute": round(len(samples) / elapsed * 60, 1),
-        "p50_ms": round(percentile(lat, 50), 1),
-        "p95_ms": round(percentile(lat, 95), 1),
-        "mean_ms": round(mean(lat), 1),
+        "p50_ms": round(percentile(lat, 50), 3),
+        "p95_ms": round(percentile(lat, 95), 3),
+        "mean_ms": round(mean(lat), 3),
         "cache_hit_rate": round(sum(s["hit"] for s in samples) / len(samples), 3),
         "mean_stage_ms_on_misses": stages,
     }
@@ -151,9 +151,15 @@ def render_markdown(r: dict) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     names = {"no_cache": "No cache", "cache_warm": "Warm cache (repeats)", "mixed": "Mixed stream (Zipf)"}
+    def ms(v: float) -> str:  # cache hits take microseconds; keep them readable
+        return f"{v:,.0f}" if v >= 10 else f"{v:.3f}"
+
+    def qpm(v: float) -> str:  # an all-hits run is bounded by Python overhead, not by FinBot
+        return f"{v:,.0f}" if v < 100_000 else "> 100,000"
+
     for key, res in r["results"].items():
         lines.append(
-            f"| {names[key]} | {res['queries']} | {res['p50_ms']} | {res['p95_ms']} | {res['mean_ms']} | {res['queries_per_minute']} | {res['cache_hit_rate']:.0%} |"
+            f"| {names[key]} | {res['queries']} | {ms(res['p50_ms'])} | {ms(res['p95_ms'])} | {ms(res['mean_ms'])} | {qpm(res['queries_per_minute'])} | {res['cache_hit_rate']:.0%} |"
         )
     stages = r["results"]["no_cache"]["mean_stage_ms_on_misses"]
     lines += [

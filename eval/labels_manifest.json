@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-12-03T13:13:29+00:00",
+  "n_queries": 40,
+  "question_and_judge_model": "openai/gpt-oss-120b (Groq)",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "index_passages": 12004,
+  "index_built_at": "2026-12-02T16:40:00+00:00",
+  "window_days": 30,
+  "pool": {
+    "depth": 5,
+    "configs": [
+      "FAISS only",
+      "FAISS + ms-marco-MiniLM-L-12-v2",
+      "FAISS + ms-marco-TinyBERT-L-2-v2"
+    ],
+    "plus": "BM25"
+  },
+  "judge_batch": 8,
+  "judged_pairs": 386,
+  "relevant_pairs": 64,
+  "queries_with_no_relevant": 2,
+  "pool_retrieval_settings": {
+    "fetch_k": 20,
+    "rerank_max_length": 256
+  },
+  "note": "Labels from an earlier pool (fetch_k 30, rerank_max_length 384) are kept, so both settings are fully labelled."
+}

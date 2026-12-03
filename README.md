@@ -14,7 +14,83 @@ and read every retrieved passage.
   throughput benchmark, with every reported number produced by a script in
   this repo
 
-<!-- RESULTS -->
+## Measured results
+
+Everything below comes from scripts in this repo, run on an Apple-silicon
+MacBook (CPU only). Full reports are in [`reports/`](reports/).
+
+**Index:** 12,004 passages from 2,476 articles across 12 tickers and 10
+publishers, dated 2010-03-16 to 2023-12-16. Embedding took 14.7 minutes
+locally.
+
+**Retrieval quality** (40 test queries, half of them date-filtered, labelled
+by an LLM judge: [`reports/eval_report.md`](reports/eval_report.md))
+
+| Configuration | P@1 | P@5 (max possible 0.29) | Hit@5 | MRR@5 |
+|---|---|---|---|---|
+| FAISS only | 0.825 | 0.270 | 0.900 | 0.850 |
+| FAISS + TinyBERT reranker | 0.825 | 0.270 | 0.950 | 0.870 |
+| **FAISS + MiniLM-L-12 reranker (default)** | **0.950** | **0.275** | **0.950** | **0.950** |
+
+- **P@5 has a ceiling of 0.29, not 1.0.** Most test questions ask for one
+  specific fact, and only one passage in the whole index contains it, so
+  even a perfect ranker scores 1/5 on that query.
+- **Reranking helps most at the top:** the relevant passage is ranked first
+  for 95% of queries, against 82.5% without reranking.
+
+**Latency and throughput** of `retrieve()`, the function the Streamlit app
+calls ([`reports/benchmark_report.md`](reports/benchmark_report.md)). LLM
+generation on Groq is not included; it adds about 0.6–0.8 s.
+
+| Scenario (1 worker) | p50 | p95 | Queries/min | Cache hits |
+|---|---|---|---|---|
+| No cache | 411 ms | 420 ms | 146 | 0% |
+| Repeated queries (warm cache) | 0.004 ms | 0.006 ms | > 100,000 | 100% |
+| Mixed stream, 300 queries with Zipf popularity | 0.004 ms | 414 ms | 1,139 | 87% |
+
+Without the cache, each query spends 12 ms on the embedding, 0.3 ms on the
+FAISS search and 400 ms on the cross-encoder. With 4 concurrent workers,
+throughput rises to 204 queries/min, but p50 grows to 1.15 s because the
+workers share the CPU
+([`reports/benchmark_report_w4.md`](reports/benchmark_report_w4.md)).
+
+**Reranker tuning** ([`reports/rerank_sweep.md`](reports/rerank_sweep.md)):
+the cross-encoder dominates latency, so the number of candidates it reranks
+and its token limit were swept.
+
+| Candidates reranked | Token limit | P@1 | p50 |
+|---|---|---|---|
+| 30 | 384 | 0.950 | 988 ms |
+| **20** | **256** | **0.950** | **389 ms** |
+| 10 | 256 | 0.925 | 195 ms |
+
+The default is 20 candidates at 256 tokens. It is 2.5× faster than the
+first setting with the same P@1. Going down to 10 candidates halves latency
+again but loses some top-1 accuracy.
+
+**How the labels were made, and their limits:**
+- For each query, the candidates were the top 5 from every evaluated
+  configuration plus BM25's top 5. An LLM (`gpt-oss-120b` on Groq) judged
+  each one, giving a reason; there are 386 judged pairs, 64 of them
+  relevant.
+- The judge's reasons are in `eval/queries.jsonl`. A manual spot-check of
+  12 labels found all 12 correct.
+- The labels are not human analyst judgements.
+- 40 queries is a small sample: P@1 has a standard error of about ±0.03.
+
+## Demo
+
+```bash
+streamlit run app.py
+```
+
+Ask *"What did analysts expect for American Airlines' second-quarter 2023
+earnings?"* twice:
+
+- **All dates:** FinBot refuses. The only figure it finds is the company's
+  own forecast, and it will not present that as an analyst estimate.
+- **Dates set to June–July 2023:** it answers with the Zacks consensus of
+  $1.46 per share, cited.
 
 ## Architecture
 
@@ -34,7 +110,7 @@ flowchart LR
         RC -- miss --> QE[embed query<br/>embedding cache]
         QE --> S[FAISS search inside<br/>date id-range]
         G -.-> S
-        S --> R[cross-encoder rerank<br/>top 30 → top 5]
+        S --> R[cross-encoder rerank<br/>top 20 → top 5]
         R --> OUT[top-k passages]
         OUT --> L[LangChain prompt →<br/>Groq gpt-oss-120b]
         L --> ANS["answer with [n] citations<br/>or refusal"]
@@ -50,7 +126,7 @@ In plain words:
    - Because ids follow date order, a date range is one contiguous id range.
      FAISS searches only inside it, so a narrow range still returns the best
      k passages.
-   - A cross-encoder then rereads the top 30 together with the question and
+   - A cross-encoder then rereads the top 20 together with the question and
      keeps the best 5.
    - Repeated questions are served from a cache.
 3. **Answer:** the 5 passages are numbered and sent to the LLM with strict
